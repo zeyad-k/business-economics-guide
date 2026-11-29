@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Capital Budgeting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>5. Capital Budgeting وأدوات تقييم الاستثمار</h1>
+<p class="lead">المصدر: سلايدات <bdi>Capital budgeting</bdi> وأول جزء من محاضرة 17. تفريغ 17 بيقف أثناء شرح <bdi>Present Value</bdi>، والباقي هنا من السلايدات.</p>
+
+<div class="box exam"><span class="tag">المطلوب (26/11)</span>
+<b>نظري بس</b>: تعرف الأدوات كويس كفاية إنك تتكلم مع المتخصصين في التمويل. مفيش تمارين معقدة. وملحق <bdi>WACC</bdi> مش إجباري. الأرقام اللي هنا للفهم.
+</div>
+
+<h2>المفاهيم</h2>
+<div class="box key"><span class="tag">Definitions</span>
+<div class="en">
+<p><b>Capital investment:</b> large expenditures made to purchase plant assets, develop new product lines or acquire subsidiary companies. Such decisions commit financial resources for long periods and are difficult, if not impossible, to reverse.</p>
+<p><b>Capital budgeting:</b> the process of evaluating and prioritising capital investment opportunities. It relies heavily on estimates of future results, which involve considerable uncertainty; many non-financial factors are also considered.</p>
+</div></div>
+<ul>
+<li><b><bdi>Capital budget</bdi></b> هو قايمة الاستثمارات المخططة. بتحدد المدى الزمني، وبتقيم الاقتراحات، وفيه تفاوض من فوق لتحت ومن تحت لفوق (<bdi>top-down and bottom-up</bdi>).</li>
+<li>الأصول المخططة لازم تكون <b>مناسبة لتحقيق الأداء المستهدف</b> و<b>متماشية مع التمويل المتاح</b>.</li>
+<li>الأسئلة اللي المدير والتمويل والـ<bdi>CEO</bdi> بيسألوها:
+ <ol class="en"><li>Should we invest in project A?</li><li>To what extent is the investment profitable?</li><li>How can we compare alternative projects?</li></ol></li>
+<li>الأدوات: <b><bdi>NPV, IRR, Payback period</bdi></b>. وهنا بيهمنا <b>الكاش الداخل والخارج</b>، مش الربح المحاسبي.</li>
+</ul>
+
+<h2>Present Value: قيمة فلوس المستقبل النهارده</h2>
+<p>لو معاك مبلغ النهارده تقدر تستثمره وياخد عائد، فيبقى أكبر بعد سنة. والعكس: <b>مبلغ هتستلمه بعد سنة قيمته النهارده أقل منه</b>.</p>
+<h3>مثال السلايدات</h3>
+<div class="card en">
+<p>A building is destroyed. The vacant land is worth $50,000 and the insurance pays $200,000. Should we convert the site into a renewable site? Construction costs $300,000; with the land ($50,000) the investment required is $350,000. The expected price of the site in one year is $400,000. One-year government bonds yield 7%.</p>
+</div>
+<p>الـ400,000 مش هتيجي غير بعد سنة. لو عايز توصل لـ400,000 من السندات، تحتاج تستثمر النهارده كام؟</p>
+<div class="formula">PV = 400,000 / (1 + 0.07) = 373,832</div>
+<p>الـ7% اسمها <b><bdi>discount rate</bdi></b>: أقل عائد لازم المشروع يديه عشان تختاره بدل السندات.</p>
+<div class="formula">PV = CFt × 1 / (1 + rt)^t &nbsp;&nbsp; (Discount factor DF = 1/(1+rt)^t &lt; 1)</div>
+<p class="lead">القاعدة دي لما المعدل يكون أكبر من صفر. <bdi>CFt</bdi>: الكاش المتاح في الفترة <bdi>t</bdi>. و<bdi>rt</bdi>: معدل الخصم.</p>
+
+<h2>NPV: Net Present Value</h2>
+<div class="formula">NPV = CF0 (investment, negative) + Σ CFt / (1 + rt)^t</div>
+<div class="formula">NPV = −350,000 + 373,832 = +23,832</div>
+<div class="box key"><span class="tag">قاعدة القرار</span>
+<b><bdi>NPV &gt; 0</bdi></b>: الاستثمار المختار لازم يحققها. معناها إن قيمة الكاش الراجع النهارده أكبر من اللي هتدفعه. ولو سالبة، المشروع ما بيغطيش العائد المطلوب.
+</div>
+<p><b>مثال تاني:</b> تدفع 1,000 النهارده وتستلم 1,350 <b>بعد سنتين</b>، بمعدل 8%.</p>
+<div class="formula">DF = 1/1.08² = 0.85734 &nbsp;→&nbsp; PV = 1,350 × 0.85734 = 1,157.41 &nbsp;→&nbsp; NPV = +157.41</div>
+<p>ولو الكاش جاي على أكتر من سنة، بتخصم كل سنة لوحدها وتجمعهم.</p>
+<div class="box warn"><span class="tag">Incremental cash flows</span>
+<p class="en">Only incremental cash flows must be considered: the difference between the cash flows generated if the project is accepted and those generated if it is rejected.</p></div>
+
+<h2>IRR: Internal Rate of Return</h2>
+<div class="box key"><span class="tag">Definition</span><p class="en">IRR is the discount rate that gives NPV = 0. It identifies the maximum cost of capital at which the investment is still justified.</p></div>
+<p>في المثال الأول العائد البسيط على سنة واحدة:</p>
+<div class="formula">(400,000 − 350,000) / 350,000 = 14.3% &nbsp; &gt; &nbsp; cost of capital 7%</div>
+<p><bdi>IRR</bdi> <b>لوحده ما يكفيش</b>: لازم تقارنه بأقل عائد مقبول، وهو <bdi>cost of capital</bdi>.</p>
+<div class="scroll"><table class="fin">
+<tr><th>Result</th><th>Decision</th></tr>
+<tr><td>IRR &gt; cost of capital</td><td>Profitable investment</td></tr>
+<tr><td>IRR = cost of capital</td><td>Neutral: extra information needed (e.g. social or environmental return)</td></tr>
+<tr><td>IRR &lt; cost of capital</td><td>Negative investment</td></tr>
+</table></div>
+<p><b><bdi>Cost of capital</bdi></b> ممكن يكون:</p>
+<ul class="en">
+<li>the <b>opportunity cost</b> of money: what you could earn elsewhere with similar risk; or</li>
+<li>the <b>WACC</b>, for a company using both equity and debt.</li>
+</ul>
+
+<h2>Payback Period: هترجع فلوسك بعد قد إيه؟</h2>
+<div class="box key"><span class="tag">Definition</span><p class="en">The payback period estimates the time required for the cumulative cash flow of the project to equal the capital invested: the first period in which the cumulative cash balance changes sign.</p></div>
+<div class="scroll"><table class="fin">
+<tr><th>Project</th><th class="n">C0</th><th class="n">C1</th><th class="n">C2</th><th class="n">C3</th><th class="n">PBP (years)</th><th class="n">NPV (10%)</th></tr>
+<tr><td>A</td><td class="n">−2,000</td><td class="n">+500</td><td class="n">+500</td><td class="n">+5,000</td><td class="n">3</td><td class="n">+2,624</td></tr>
+<tr><td>B</td><td class="n">−2,000</td><td class="n">+500</td><td class="n">+1,800</td><td class="n">0</td><td class="n">2</td><td class="n">−58</td></tr>
+<tr><td>C</td><td class="n">−2,000</td><td class="n">+1,800</td><td class="n">+500</td><td class="n">0</td><td class="n">2</td><td class="n">+50</td></tr>
+</table></div>
+<details><summary>إزاي طلع الـPBP؟</summary>
+<div class="en">Cumulative cash flow:<br>A: −2,000 → −1,500 → −1,000 → <b>+4,000</b> (year 3)<br>B: −2,000 → −1,500 → <b>+300</b> (year 2)<br>C: −2,000 → −200 → <b>+300</b> (year 2)</div></details>
+<ul>
+<li>بنفضل المدة <b>الأقصر</b>، وبنختار المشاريع اللي مدتها أقل من الحد اللي الإدارة محدداه (<bdi>cutoff period</bdi>).</li>
+<li>أحياناً بيتحسب كده: <bdi>invested capital / average annual cash inflows</bdi>.</li>
+</ul>
+<div class="box extra"><span class="tag">من عندي: الدرس من الجدول</span>
+<bdi>B</bdi> و<bdi>C</bdi> ليهم نفس المدة، لكن <bdi>NPV</bdi> بتاع <bdi>B</bdi> سالب. و<bdi>A</bdi> أبطأ في الاسترداد لكنه الأعلى قيمة بفرق كبير. السبب إن <bdi>payback</bdi> في صورته دي <b>ما بيخصمش القيمة الزمنية</b>، و<b>بيتجاهل الكاش اللي بعد الاسترداد</b>.
+</div>
+
+<h2>مقارنة سريعة</h2>
+<div class="box extra"><span class="tag">من عندي</span> عمود نقطة الضعف تلخيص مني. التعريفات وقواعد القرار من السلايدات.</div>
+<div class="scroll"><table class="fin">
+<tr><th>Tool</th><th>Question</th><th>Result unit</th><th>Accept when</th><th>Weakness</th></tr>
+<tr><td>NPV</td><td>How much value does the project add today?</td><td>Money</td><td>NPV &gt; 0</td><td>Depends on estimates of cash flows and discount rate</td></tr>
+<tr><td>IRR</td><td>What rate of return does the project give?</td><td>%</td><td>IRR &gt; cost of capital</td><td>Not enough alone; a percentage does not show project size</td></tr>
+<tr><td>Payback</td><td>How long to recover the money?</td><td>Time</td><td>Shorter than the cutoff</td><td>Simple form ignores time value and later cash flows</td></tr>
+</table></div>
+
+<h2>ملحق اختياري: WACC</h2>
+<p class="lead">مش إجباري. <bdi>WACC</bdi> هو متوسط تكلفة رأس المال المرجح، وبيستخدم كمعدل خصم في <bdi>NPV</bdi>.</p>
+<details><summary>القانون والمثال</summary>
+<div class="formula">WACC = Ce × E/(E+D) + Cd × (1 − T) × D/(D+E)</div>
+<p><bdi>Ce</bdi>: تكلفة حقوق الملكية، <bdi>Cd</bdi>: تكلفة الدين، <bdi>E</bdi>: حقوق الملكية، <bdi>D</bdi>: الخصوم، <bdi>T</bdi>: معدل الضريبة.</p>
+<div class="formula">15% × 60/100 + 8% × (1 − 0.35) × 40/100 = 9% + 2.08% = 11.08%</div>
+</details>
+
+<h2>راجع نفسك</h2>
+<details><summary>Why is €1,000 received in one year worth less than €1,000 today?</summary>
+<p class="en">Money available today can be invested and earn interest, so a future amount must be discounted to its present value.</p></details>
+<details><summary>What does NPV = 0 mean?</summary>
+<p class="en">The present value of the inflows equals the investment: the project earns exactly the discount rate. That discount rate is the IRR.</p></details>
+<details><summary>Why is IRR alone not enough?</summary>
+<p class="en">It must be compared with the cost of capital; only then can we say whether the project creates economic value.</p></details>
+
+<div class="next"><a href="04_analysis.html">→ التحليل المالي</a><a href="06_exam-prep.html">التالي: تجهيز الامتحان ←</a></div>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

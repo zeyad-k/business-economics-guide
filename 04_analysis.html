@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · التحليل المالي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>4. Financial Statement Analysis</h1>
+<p class="lead">المصدر: فيديوهات <bdi dir="ltr">11–16</bdi>، ومحاضرة 17، وسلايدات <bdi>Analysis of financial statements</bdi>.</p>
+
+<div class="box key"><span class="tag">Definition</span>
+<p class="en">Financial analysis is the process of examining a company's performance in the context of its industry and economic environment in order to arrive at a decision or recommendation. It provides a quick and relatively simple means of assessing the financial health of a business.</p>
+</div>
+<p>يعني: القوائم لوحدها أرقام، والتحليل هو إنك تقارن وتوصل لحكم أو توصية. ومين بيستخدمه؟ <a href="01_basics.html#users">المستثمرين والمقرضين وأصحاب المكافآت المربوطة بالأداء</a>.</p>
+<h3>4 أدوات</h3>
+<ol class="en">
+<li>Currency and percentage changes</li>
+<li>Trend percentages</li>
+<li>Component percentages (vertical analysis)</li>
+<li>Ratios</li>
+</ol>
+
+<h2 id="horizontal">التحليل الأفقي: بتقارن عبر الزمن</h2>
+<div class="formula">% change = (Amount in comparison year − Amount in base year) / Amount in base year × 100</div>
+<ul>
+<li>القيمة المطلقة مهمة، والنسبة بتديها معنى.</li>
+<li>لو الشركة بتنمو، المفروض المبيعات والأرباح تزيد <b>أكتر من التضخم</b>.</li>
+<li>في البيانات الربع سنوية قارن <b>بنفس الربع</b> من السنة اللي فاتت عشان تتجنب الموسمية.</li>
+</ul>
+<p><b>مثال:</b> المبيعات <span class="num">400k → 500k → 600k</span> يعني <span class="num">+25%</span> وبعدين <span class="num">+20%</span>. نفس الزيادة بالفلوس لكن النسبة أقل. وصافي الربح <span class="num">50k → 40k → 36k</span> يعني <span class="num">−20%</span> وبعدين <span class="num">−10%</span>.</p>
+<h3>Trend percentages</h3>
+<p>تختار سنة أساس تساوي 100%، وتعبر عن كل سنة بعدها كنسبة منها.</p>
+<div class="formula">Trend % = Amount in year / Amount in base year × 100</div>
+
+<h3>تمرين التحليل الأفقي (فيديو 2)</h3>
+<div class="scroll"><table class="fin">
+<tr><th></th><th class="n">T1</th><th class="n">T2</th><th class="n">T3</th><th class="n">T4</th></tr>
+<tr><td>Sales</td><td class="n">4,000</td><td class="n">3,800</td><td class="n">3,700</td><td class="n">3,500</td></tr>
+<tr><td>EBITDA</td><td class="n">1,400</td><td class="n">1,300</td><td class="n">1,500</td><td class="n">1,620</td></tr>
+<tr><td>Net income</td><td class="n">500</td><td class="n">450</td><td class="n">470</td><td class="n">480</td></tr>
+</table></div>
+<p>احسب معدل النمو السنوي لكل بند، وعلق.</p>
+<details><summary>الحل والتعليق</summary>
+<div class="scroll"><table class="fin">
+<tr><th>Annual growth</th><th class="n">T2</th><th class="n">T3</th><th class="n">T4</th></tr>
+<tr><td>Sales</td><td class="n">−5.0%</td><td class="n">−2.6%</td><td class="n">−5.4%</td></tr>
+<tr><td>EBITDA</td><td class="n">−7.1%</td><td class="n">+15.4%</td><td class="n">+8.0%</td></tr>
+<tr><td>Net income</td><td class="n">−10.0%</td><td class="n">+4.4%</td><td class="n">+2.1%</td></tr>
+</table></div>
+<div class="model en">
+<p>Sales fall every year. After T2, EBITDA grows although sales are falling, which suggests that operating costs have been cut. This is positive if waste has been eliminated, but negative if it comes from cheaper quality or underpaid labour (labour costs are also quite rigid in Europe). Net income grows much less than EBITDA, which points to the items below EBITDA, such as depreciation and amortisation or interest. Further information is needed to identify the causes.</p>
+</div>
+<div class="box extra"><span class="tag">من عندي: نفس التمرين بالـtrend percentages (T1 = 100)</span>
+<div class="en">Sales: 100 → 95.0 → 92.5 → 87.5<br>EBITDA: 100 → 92.9 → 107.1 → 115.7<br>Net income: 100 → 90.0 → 94.0 → 96.0</div>
+</div>
+</details>
+
+<h2 id="vertical">التحليل الرأسي: كل بند كنسبة من الإجمالي</h2>
+<ul>
+<li>في <b>الميزانية</b>: كل بند ÷ <bdi>total assets</bdi>.</li>
+<li>في <b>قائمة الدخل</b>: كل بند ÷ <bdi>revenue</bdi> (اسمها <bdi>common-size income statement</bdi>).</li>
+<li>في <b>التدفقات النقدية</b>: كل بند ÷ إجمالي الكاش الداخل أو الخارج.</li>
+<li>فايدته إنه بيشيل أثر الحجم، فتقدر تقارن شركتين مختلفين في الحجم.</li>
+</ul>
+
+<h3>تمرين الميزانية (فيديو 3)</h3>
+<div class="scroll"><table class="fin">
+<tr><th></th><th class="n">A</th><th class="n">B</th></tr>
+<tr><td>Current assets</td><td class="n">1,200</td><td class="n">1,500</td></tr>
+<tr><td>Long-term assets</td><td class="n">2,600</td><td class="n">1,700</td></tr>
+<tr class="total"><td>Total assets</td><td class="n">3,800</td><td class="n">3,200</td></tr>
+<tr><td>Current liabilities</td><td class="n">800</td><td class="n">1,500</td></tr>
+<tr><td>Long-term liabilities</td><td class="n">1,200</td><td class="n">1,000</td></tr>
+<tr><td>Equity</td><td class="n">1,800</td><td class="n">700</td></tr>
+<tr class="total"><td>Total liabilities and equity</td><td class="n">3,800</td><td class="n">3,200</td></tr>
+</table></div>
+<details><summary>الحل والتعليق</summary>
+<div class="scroll"><table class="fin">
+<tr><th></th><th class="n">A</th><th class="n">B</th></tr>
+<tr><td>Current assets</td><td class="n">32%</td><td class="n">47%</td></tr>
+<tr><td>Long-term assets</td><td class="n">68%</td><td class="n">53%</td></tr>
+<tr><td>Current liabilities</td><td class="n">21%</td><td class="n">47%</td></tr>
+<tr><td>Long-term liabilities</td><td class="n">32%</td><td class="n">31%</td></tr>
+<tr><td>Equity</td><td class="n">47%</td><td class="n">22%</td></tr>
+</table></div>
+<div class="model en"><p>Company A is financially safer: equity finances 47% of its assets and current liabilities are only 21%. Company B looks more flexible because 47% of its assets are current, but the quality of those current assets should be checked (cash is not the same as slow inventory or doubtful receivables). B is riskier because current liabilities are also 47% and equity is only 22%.</p></div>
+</details>
+
+<h3>تمرين قائمة الدخل (فيديو 4)</h3>
+<div class="scroll"><table class="fin">
+<tr><th></th><th class="n">A</th><th class="n">B</th></tr>
+<tr><td>Revenues</td><td class="n">5,000</td><td class="n">3,800</td></tr>
+<tr><td>Cost of goods sold</td><td class="n">(1,800)</td><td class="n">(1,700)</td></tr>
+<tr><td>Operating expenses excl. D&amp;A</td><td class="n">(400)</td><td class="n">(300)</td></tr>
+<tr class="total"><td>EBITDA</td><td class="n">2,800</td><td class="n">1,800</td></tr>
+<tr><td>Depreciation and amortisation</td><td class="n">(1,000)</td><td class="n">(300)</td></tr>
+<tr class="total"><td>EBIT</td><td class="n">1,800</td><td class="n">1,500</td></tr>
+<tr><td>Interest expenses</td><td class="n">(400)</td><td class="n">(300)</td></tr>
+<tr class="total"><td>Earnings before tax</td><td class="n">1,400</td><td class="n">1,200</td></tr>
+<tr><td>Income tax</td><td class="n">(400)</td><td class="n">(300)</td></tr>
+<tr class="total"><td>Net income</td><td class="n">1,000</td><td class="n">900</td></tr>
+</table></div>
+<details><summary>الحل والتعليق</summary>
+<div class="scroll"><table class="fin">
+<tr><th>% of revenue</th><th class="n">A</th><th class="n">B</th></tr>
+<tr><td>COGS</td><td class="n">36%</td><td class="n">45%</td></tr>
+<tr><td>Opex excl. D&amp;A</td><td class="n">8%</td><td class="n">8%</td></tr>
+<tr class="total"><td>EBITDA</td><td class="n">56%</td><td class="n">47%</td></tr>
+<tr><td>D&amp;A</td><td class="n">20%</td><td class="n">8%</td></tr>
+<tr class="total"><td>EBIT</td><td class="n">36%</td><td class="n">39%</td></tr>
+<tr><td>Interest</td><td class="n">8%</td><td class="n">8%</td></tr>
+<tr class="total"><td>EBT</td><td class="n">28%</td><td class="n">32%</td></tr>
+<tr><td>Tax</td><td class="n">8%</td><td class="n">8%</td></tr>
+<tr class="total"><td>Net income</td><td class="n">20%</td><td class="n">24%</td></tr>
+</table></div>
+<div class="model en"><p>A is more efficient in production: its COGS absorbs 36% of revenue against 45% for B, so its EBITDA margin is higher (56% vs 47%). However, A has much heavier depreciation and amortisation (20% vs 8%), so B ends with a higher EBIT margin and net margin (24% vs 20%), even though A earns more in absolute terms.</p></div>
+</details>
+
+<h2 id="ratios">Ratio Analysis: النظرية (لازم تحفظها)</h2>
+<div class="box exam"><span class="tag">قالت في 26/11 إن نظرية النسب لازم تتعرف</span>
+<div class="en">
+<p><b>Advantages</b></p>
+<ul><li>Easy to calculate</li><li>Eliminate the problem of scale in comparisons</li><li>Just a few ratios can picture the position and performance of the business</li></ul>
+<p><b>Limits</b></p>
+<ul><li>They highlight strengths and weaknesses but <b>not the causes</b></li><li>They indicate areas that may require additional analysis</li><li>The information is useful only if it is <b>compared</b></li></ul>
+</div>
+</div>
+<div class="scroll"><table class="fin">
+<tr><th>Time-series analysis</th><th>Cross-sectional analysis</th></tr>
+<tr><td>Same firm, different periods</td><td>Different firms, same period, same industry</td></tr>
+<tr><td>Shows how efficient the strategy is over time; a tool for forecasting</td><td>Shows relative performance within the industry; a tool for benchmarking and best practices</td></tr>
+</table></div>
+<h3>قاعدة الأرقام (سلايد General rules)</h3>
+<ul>
+<li>مقارنة بين ميزانيتين: أرقام آخر السنة.</li>
+<li>نسبة فيها الميزانية وقائمة الدخل مع بعض: <b>متوسط</b> رصيدي الميزانية.</li>
+<li>معاك ميزانية واحدة بس: رصيد آخر السنة.</li>
+</ul>
+<div class="box warn"><span class="tag">تعارض لازم تسأل عنه</span> أمثلة <bdi>ROE</bdi> و<bdi>ROIC</bdi> في السلايدات و<bdi>SolarFlow</bdi> استخدمت <b>رصيد آخر السنة</b>، رغم القاعدة. نسب أيام المخزون والتحصيل والسداد استخدمت المتوسط. امشي على الأمثلة المحلولة، واكتب افتراضك في الامتحان، <b>واسألها يوم 11/12</b>.</div>
+
+<h2>مثال Alexis plc</h2>
+<p>شركة بيع سجاد بالجملة. الأرقام بالمليون إسترليني (<bdi>£m</bdi>)، للسنة المنتهية 31 مارس.</p>
+<details open><summary>القوائم</summary>
+<div class="two">
+<table class="fin">
+<tr><th>Balance sheet</th><th class="n">2015</th><th class="n">2016</th></tr>
+<tr><td>Land and buildings</td><td class="n">381</td><td class="n">427</td></tr>
+<tr><td>Fixtures and fittings</td><td class="n">129</td><td class="n">160</td></tr>
+<tr class="total"><td>Non-current assets</td><td class="n">510</td><td class="n">587</td></tr>
+<tr><td>Inventories</td><td class="n">300</td><td class="n">406</td></tr>
+<tr><td>Trade receivables</td><td class="n">240</td><td class="n">273</td></tr>
+<tr><td>Cash</td><td class="n">4</td><td class="n">0</td></tr>
+<tr class="total"><td>Current assets</td><td class="n">544</td><td class="n">679</td></tr>
+<tr class="total"><td>Total assets</td><td class="n">1,054</td><td class="n">1,266</td></tr>
+<tr><td>Share capital</td><td class="n">300</td><td class="n">300</td></tr>
+<tr><td>Retained earnings</td><td class="n">263</td><td class="n">234</td></tr>
+<tr class="total"><td>Equity</td><td class="n">563</td><td class="n">534</td></tr>
+<tr><td>9% loan notes (non-current)</td><td class="n">200</td><td class="n">300</td></tr>
+<tr><td>Trade payables</td><td class="n">261</td><td class="n">354</td></tr>
+<tr><td>Taxation</td><td class="n">30</td><td class="n">2</td></tr>
+<tr><td>Bank overdraft</td><td class="n">0</td><td class="n">76</td></tr>
+<tr class="total"><td>Current liabilities</td><td class="n">291</td><td class="n">432</td></tr>
+<tr class="total"><td>Total equity &amp; liabilities</td><td class="n">1,054</td><td class="n">1,266</td></tr>
+</table>
+<table class="fin">
+<tr><th>Income statement</th><th class="n">2015</th><th class="n">2016</th></tr>
+<tr><td>Revenue</td><td class="n">2,240</td><td class="n">2,681</td></tr>
+<tr><td>Cost of sales</td><td class="n">(1,745)</td><td class="n">(2,272)</td></tr>
+<tr class="total"><td>Gross profit</td><td class="n">495</td><td class="n">409</td></tr>
+<tr><td>Operating expenses</td><td class="n">(252)</td><td class="n">(362)</td></tr>
+<tr class="total"><td>Operating profit</td><td class="n">243</td><td class="n">47</td></tr>
+<tr><td>Interest payable</td><td class="n">(18)</td><td class="n">(32)</td></tr>
+<tr class="total"><td>Profit before tax</td><td class="n">225</td><td class="n">15</td></tr>
+<tr><td>Taxation</td><td class="n">(60)</td><td class="n">(4)</td></tr>
+<tr class="total"><td>Profit for the year</td><td class="n">165</td><td class="n">11</td></tr>
+<tr class="head"><td>Cost of sales analysis</td><td></td><td></td></tr>
+<tr><td>Opening inventories</td><td class="n">241</td><td class="n">300</td></tr>
+<tr><td>Purchases</td><td class="n">1,804</td><td class="n">2,378</td></tr>
+<tr><td>Closing inventories</td><td class="n">(300)</td><td class="n">(406)</td></tr>
+<tr class="total"><td>Cost of sales</td><td class="n">1,745</td><td class="n">2,272</td></tr>
+</table>
+</div>
+<p>أرصدة أول 2015 اللي هتحتاجها للمتوسطات: <bdi>trade receivables 223, trade payables 183</bdi>.</p>
+</details>
+
+<h3>Cost of sales و Operating expenses</h3>
+<ul>
+<li><b><bdi>Cost of sales (COGS)</bdi></b>: تكلفة البضاعة أو الخدمة اللي <b>اتباعت</b>.
+ <ul><li>تاجر تجزئة: تمن الشرا ومعاه النقل.</li><li>مصنع: مواد مباشرة، وعمالة مباشرة، وتكاليف إنتاج غير مباشرة (إيجار المصنع وإهلاكه).</li><li>شركة خدمات: مرتبات اللي بيقدموا الخدمة.</li></ul></li>
+<li><b><bdi>Operating expenses</bdi></b> بالمعنى الضيق: تكاليف البيع والإدارة والدعم، من غير اللي دخل في <bdi>cost of sales</bdi>.</li>
+</ul>
+
+<h2 id="profitability">أ) نسب الربحية (Profitability)</h2>
+<p>رقم الربح لوحده ما يقولش الشركة مربحة قد إيه، غير لما تقارنه <b>بالموارد المستخدمة</b>، لأنها محدودة ومش ببلاش.</p>
+
+<h3>1. ROIC: Return on Invested Capital</h3>
+<div class="formula">ROIC = Operating profit / (Share capital + Reserves + Non-current liabilities) × 100</div>
+<p>العائد من التشغيل على رأس المال طويل الأجل المستثمر. <b>ما بيتأثرش بالفايدة ولا الضريبة</b>.</p>
+<div class="formula">2015: 243 / (300+263+200) = 31.84% &nbsp;|&nbsp; 2016: 47 / (300+234+300) = 5.64%</div>
+<p><b>تفسيره:</b> بص على المستوى والتطور. قارنه بالعائد المطلوب على رأس المال، وبالمنافسين، وبالسنين اللي فاتت. ولو عايز تعرف المشكلة فين، حلله بهامشين:</p>
+
+<h3>2. Operating profit margin</h3>
+<div class="formula">Operating profit margin = Operating profit / Sales revenue × 100</div>
+<div class="formula">2015: 243/2240 = 10.85% &nbsp;|&nbsp; 2016: 47/2681 = 1.75%</div>
+<p>بيختلف حسب النشاط: السوبر ماركت هامشه قليل وحجم مبيعاته كبير، ومحل المجوهرات العكس. وكمان بيتأثر بالمنافسة ونوع العملاء والاقتصاد ومخاطر الصناعة.</p>
+
+<h3>3. Gross profit margin</h3>
+<div class="formula">Gross profit margin = Gross profit / Sales revenue × 100</div>
+<div class="formula">2015: 495/2240 = 22.10% &nbsp;|&nbsp; 2016: 409/2681 = 15.26%</div>
+<p>الربحية من الشرا (أو الإنتاج) والبيع <b>قبل أي مصروفات تانية</b>. أي تغير فيه أثره كبير على صافي الربح.</p>
+
+<h3>4. ROE: Return on Equity</h3>
+<div class="formula">ROE = Profit for the year (less any preference dividend) / (Ordinary share capital + Reserves) × 100</div>
+<div class="formula">2015: 165/(300+263) = 29.31% &nbsp;|&nbsp; 2016: 11/(300+234) = 2.06%</div>
+<p>عائد <b>الملاك</b> من كل أنشطة الشركة. مهم للمساهمين، وارتفاعه بيدعم سعر السهم. بس خد بالك: صافي الربح مش كاش، فالتوزيعات محتاجة حرص. والأرباح المحتجزة تمويل ذاتي.</p>
+
+<h2 id="efficiency">ب) نسب الكفاءة (Efficiency)</h2>
+<p>الكفاءة معناها إنك تستخدم مواردك كويس و<b>تحولها لكاش بسرعة</b>. ولو الشركة مش كفء، السيولة كمان بتتأثر.</p>
+<div class="scroll"><table class="fin">
+<tr><th>Ratio</th><th>Formula (days)</th><th class="n">Alexis 2015</th><th>Preferred</th></tr>
+<tr><td>Average inventories turnover period</td><td>Average inventories / Cost of sales × 365</td><td class="n">56.6 days</td><td>Usually shorter</td></tr>
+<tr><td>Average settlement period for trade receivables</td><td>Average trade receivables / Credit sales × 365</td><td class="n">37.7 days</td><td>Shorter (collect faster)</td></tr>
+<tr><td>Average settlement period for trade payables</td><td>Average trade payables / Credit purchases × 365</td><td class="n">44.9 days</td><td>Longer (free finance)</td></tr>
+</table></div>
+<div class="formula">Inventory: ((241+300)/2) / 1745 × 365 = 56.6<br>Receivables: ((223+240)/2) / 2240 × 365 = 37.7<br>Payables: ((183+261)/2) / 1804 × 365 = 44.9</div>
+<p><b>القراءة:</b> الشركة بتحصل بعد حوالي 38 يوم وبتدفع بعد حوالي 45 يوم، وده في صالح السيولة. والمثال افترض إن المبيعات والمشتريات على الأجل.</p>
+
+<h2 id="liquidity">ج) نسب السيولة (Liquidity)</h2>
+<div class="box key"><span class="tag">Profitability does not mean liquidity</span>
+<p class="en">Liquidity is the firm's ability to pay its current obligations when due. It is related to its cash-generating ability, and net cash flow differs from profit.</p></div>
+<p><b>نقص السيولة</b> بيقيد حرية الإدارة، ويضيع فرص استثمار، ويزود تكاليف التمويل، وممكن يوصل لوقف المدفوعات والإفلاس.</p>
+<div class="formula">Current ratio = Current assets / Current liabilities &nbsp;→&nbsp; 544/291 = 1.9</div>
+<div class="formula">Acid test ratio = (Current assets − Inventories) / Current liabilities &nbsp;→&nbsp; (544−300)/291 = 0.8</div>
+<ul>
+<li>مفيش <bdi>current ratio</bdi> مثالي لكل الشركات، رغم إن ناس بتقول <span class="num">2:1</span>. المصنع غالباً نسبته أعلى، والسوبر ماركت أقل. وكل ما دورة التشغيل تقصر، النسبة تقل.</li>
+<li>الحد اللي بيتقال للـ<bdi>acid test</bdi> هو <span class="num">1:1</span>، لكن فيه شركات ناجحة جداً تحت 1 من غير مشاكل.</li>
+<li>في <bdi>Alexis</bdi>، الأصول السائلة مش مغطية الخصوم المتداولة بالكامل، فممكن يكون فيه مشكلة سيولة.</li>
+</ul>
+
+<h2 id="solvency">د) المديونية (Financial gearing / Solvency)</h2>
+<p><b><bdi>Gearing</bdi></b>: تمويل جزء من الشركة بالديون بدل حقوق الملكية. الديون معناها التزام بفايدة وسداد، ولو كتيرة بتزود خطر الإعسار. بس أغلب الشركات عليها ديون بدرجة ما.</p>
+<div class="formula">Gearing ratio = Non-current liabilities / (Share capital + Reserves + Non-current liabilities) × 100 &nbsp;→&nbsp; 200/763 = 26.2%</div>
+<div class="formula">Interest cover = Operating profit / Interest payable &nbsp;→&nbsp; 243/18 = 13.5 times</div>
+<ul>
+<li>26.2% ما تعتبرش نسبة عالية جداً في الظروف العادية.</li>
+<li><bdi>Interest cover</bdi> 13.5 مرة يعني الربح ممكن ينزل كتير قبل ما يعجز عن تغطية الفايدة. وكل ما يقل، الخطر على المقرضين والمساهمين يزيد.</li>
+</ul>
+
+<h3>Alexis 2016</h3>
+<div class="box extra"><span class="tag">من عندي</span> السلايدات حسبت الكفاءة والسيولة والمديونية لسنة 2015 بس. حسبت 2016 بنفس القوانين عشان تتمرن.</div>
+<details><summary>احسبها بنفسك وبعدين افتح</summary>
+<div class="scroll"><table class="fin">
+<tr><th>Ratio</th><th class="n">2015</th><th class="n">2016</th></tr>
+<tr><td>Inventory days</td><td class="n">56.6</td><td class="n">56.7</td></tr>
+<tr><td>Receivable days</td><td class="n">37.7</td><td class="n">34.9</td></tr>
+<tr><td>Payable days</td><td class="n">44.9</td><td class="n">47.2</td></tr>
+<tr><td>Current ratio</td><td class="n">1.9</td><td class="n">1.57</td></tr>
+<tr><td>Acid test</td><td class="n">0.8</td><td class="n">0.63</td></tr>
+<tr><td>Gearing</td><td class="n">26.2%</td><td class="n">36.0%</td></tr>
+<tr><td>Interest cover (times)</td><td class="n">13.5</td><td class="n">1.47</td></tr>
+</table></div>
+<div class="model en"><p>In 2016 revenue grew by about 20%, but cost of sales grew by about 30% and operating expenses by about 44%, so operating profit fell by about 81% and all profitability ratios collapsed. Inventory days are stable, customers pay slightly faster and suppliers are paid slightly later. Nevertheless, liquidity worsened: cash disappeared and an overdraft appeared. Gearing rose because of new loan notes and lower equity, and interest cover fell to about 1.5 times, so the risk is much higher. The ratios do not explain why costs rose; further analysis is needed.</p></div>
+</details>
+
+<h2 id="solarflow">SolarFlow: تمرين من امتحان سابق</h2>
+<div class="box exam"><span class="tag">26/11</span> قالت إنه من امتحان سابق، وتظن إنه ممكن كان «السؤال 4». المطلوب <b>تحسب وتعلق</b>.</div>
+<div class="card en">
+<p>SolarFlow Dynamics is a Portuguese company designing and installing solar-powered charging stations for micro-mobility fleets. Until 2023 it operated only in the B2B segment. In 2023 it launched a residential division offering home battery-storage systems and rooftop micro-solar kits. The investment required new equipment, additional staff and short-term financing. Management expected long-term growth and diversification, but the effect on profitability in the first years has been uncertain.</p>
+</div>
+<div class="two">
+<table class="fin">
+<tr><th>Income statement (€000)</th><th class="n">2023</th><th class="n">2024</th></tr>
+<tr><td>Revenue</td><td class="n">950</td><td class="n">1,080</td></tr>
+<tr><td>Cost of sales</td><td class="n">(570)</td><td class="n">(690)</td></tr>
+<tr class="total"><td>Gross profit</td><td class="n">380</td><td class="n">390</td></tr>
+<tr><td>Operating expenses</td><td class="n">(165)</td><td class="n">(195)</td></tr>
+<tr><td>Depreciation</td><td class="n">(42)</td><td class="n">(48)</td></tr>
+<tr class="total"><td>Operating profit</td><td class="n">173</td><td class="n">147</td></tr>
+<tr><td>Interest expense</td><td class="n">(18)</td><td class="n">(52)</td></tr>
+<tr class="total"><td>Profit before tax</td><td class="n">155</td><td class="n">95</td></tr>
+<tr><td>Taxation (30%)</td><td class="n">(46.5)</td><td class="n">(28.5)</td></tr>
+<tr class="total"><td>Profit for the year</td><td class="n">108.5</td><td class="n">66.5</td></tr>
+</table>
+<table class="fin">
+<tr><th>Balance sheet (€000)</th><th class="n">2023</th><th class="n">2024</th></tr>
+<tr><td>Cash and equivalents</td><td class="n">56</td><td class="n">21</td></tr>
+<tr><td>Other current assets</td><td class="n">62</td><td class="n">75</td></tr>
+<tr><td>Inventory</td><td class="n">72</td><td class="n">140</td></tr>
+<tr><td>Non-current assets</td><td class="n">690</td><td class="n">635</td></tr>
+<tr class="total"><td>Total assets</td><td class="n">880</td><td class="n">871</td></tr>
+<tr><td>Equity</td><td class="n">520</td><td class="n">470</td></tr>
+<tr><td>Non-current liabilities</td><td class="n">310</td><td class="n">290</td></tr>
+<tr><td>Current liabilities</td><td class="n">50</td><td class="n">117</td></tr>
+<tr class="total"><td>Total (as printed)</td><td class="n">880</td><td class="n">871 *</td></tr>
+</table>
+</div>
+<div class="box warn"><span class="tag">* غلطة في ملف التمرين</span> <span class="num">470 + 290 + 117 = 877</span> مش 871. الفرق 6. الحل تحت ماشي على الأرقام المكتوبة لكل بند.</div>
+<div class="card en"><p><b>Required:</b> calculate ROE and ROIC for 2023 and 2024. (a) How did overall profitability (ROE) change after the expansion into the residential market? (b) How did operating profitability (ROIC) evolve, and what does this indicate about the efficiency of the company's use of capital?</p></div>
+
+<details><summary>الحسابات</summary>
+<div class="formula">ROE 2023 = 108.5 / 520 = 20.87% &nbsp;|&nbsp; ROE 2024 = 66.5 / 470 = 14.15%<br>ROIC 2023 = 173 / (520+310) = 20.84% &nbsp;|&nbsp; ROIC 2024 = 147 / (470+290) = 19.34%</div>
+<p><bdi>ROE</bdi> نزل حوالي 6.7 نقطة، و<bdi>ROIC</bdi> نزل 1.5 نقطة.</p>
+<h4>التحليل الأفقي (بيساعدك تعلق)</h4>
+<div class="two">
+<table class="fin">
+<tr><th>Income statement</th><th class="n">Change</th></tr>
+<tr><td>Revenue</td><td class="n">+13.68%</td></tr>
+<tr><td>Cost of sales</td><td class="n">+21.05%</td></tr>
+<tr><td>Gross profit</td><td class="n">+2.63%</td></tr>
+<tr><td>Operating expenses</td><td class="n">+18.18%</td></tr>
+<tr><td>Depreciation</td><td class="n">+14.29%</td></tr>
+<tr><td>Operating profit</td><td class="n">−15.03%</td></tr>
+<tr><td>Interest expense</td><td class="n">+188.89%</td></tr>
+<tr><td>Profit before tax / net profit</td><td class="n">−38.71%</td></tr>
+</table>
+<table class="fin">
+<tr><th>Balance sheet</th><th class="n">Change</th></tr>
+<tr><td>Cash</td><td class="n">−62.5%</td></tr>
+<tr><td>Other current assets</td><td class="n">+20.97%</td></tr>
+<tr><td>Inventory</td><td class="n">+94.44%</td></tr>
+<tr><td>Non-current assets</td><td class="n">−7.97%</td></tr>
+<tr><td>Equity</td><td class="n">−9.62%</td></tr>
+<tr><td>Non-current liabilities</td><td class="n">−6.45%</td></tr>
+<tr><td>Current liabilities</td><td class="n">+134%</td></tr>
+</table>
+</div>
+<div class="box extra"><span class="tag">من عندي: نسب زيادة (أرصدة آخر السنة)</span>
+<div class="en">Gross margin 40.0% → 36.11% · Operating margin 18.21% → 13.61% · Current ratio 3.8 → 2.02 · Acid test 2.36 → 0.82 · Gearing 37.35% → 38.16% · Interest cover 9.61 → 2.83 times</div>
+</div>
+</details>
+
+<details><summary>التعليق النموذجي (مبني على شرحها في المحاضرة)</summary>
+<p>قالت إن تعليقها كان أوسع من المطلوب عشان التعليم، لكنه الشكل اللي المفروض تجاوب بيه. الصياغة الإنجليزي دي من كتابتي على أساس نقاطها.</p>
+<div class="model en">
+<p><b>(a) ROE</b> fell from 20.87% to 14.15%, so the return to shareholders deteriorated in the year after the expansion. Net profit fell by 38.7% although revenue grew by 13.7%.</p>
+<p><b>(b) ROIC</b> fell from 20.84% to 19.34%. The company is generating slightly less operating profit for each euro of long-term capital. Cost of sales (+21%) and operating expenses (+18%) grew faster than revenue, and operating expenses and depreciation are higher with the larger structure, so operating profit fell by 15%.</p>
+<p><b>Why ROE fell more than ROIC:</b> interest expense rose by almost 189%, and it is charged after operating profit. Non-current liabilities decreased, so part of the long-term debt was repaid and the new borrowing appears to be short-term (current liabilities +134%), which increases risk.</p>
+<p><b>Position:</b> cash fell sharply. The increase in other current assets may suggest a collection problem if they are mainly receivables. Inventory almost doubled and must be sold and collected. The fall in non-current assets is unexpected for an expansion. Equity also fell despite the profit; the reason is not given (for example, it could be dividends).</p>
+<p><b>Conclusion:</b> new strategies often look weak in their first years (about 3–5), so we cannot conclude that the decision was wrong. We would need management's plans, results of later years and the terms of the bank financing. Ratios show where the weaknesses are, but not their causes.</p>
+</div>
+</details>
+
+<div class="box tip"><span class="tag">هيكل تعليق ينفع لأي سؤال تحليل <span style="font-weight:400">(من عندي)</span></span>
+<ol class="en">
+<li><b>What changed:</b> state the ratio for both years and the direction.</li>
+<li><b>Where it comes from:</b> link it to specific items (use % changes or margins).</li>
+<li><b>What it means:</b> for shareholders, lenders or operations.</li>
+<li><b>Compare:</b> trend, industry, required return.</li>
+<li><b>Limits:</b> possible causes and the information still needed.</li>
+</ol>
+</div>
+
+<div class="next"><a href="03_practice.html">→ التمارين</a><a href="05_capital-budgeting.html">التالي: Capital Budgeting ←</a></div>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>
