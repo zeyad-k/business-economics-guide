@@ -263,7 +263,7 @@
     "الأصول المتداولة بقت أقل من الخصوم المتداولة، فالسيولة اتدهورت.");
   Q("a20", "analysis", "ROIC can be written as:",
     ["Operating margin x Invested capital turnover", "Gross margin x Gearing", "Current ratio x Acid test", "Net margin x Interest cover"], 0,
-    "ROIC = (ربح التشغيل / المبيعات) × (المبيعات / رأس المال المستثمر).");
+    "ROIC = (ربح التشغيل / المبيعات) × (المبيعات / رأس المال المستثمر). قالت 10/12 إن الـturnover مش إلزامي.");
   Q("a21", "analysis", "Which profile best fits a discount retail chain?",
     ["Low margin, very high capital turnover, fast inventory turnover", "High margin, low turnover, slow inventory", "High margin and high receivables days", "Very high gearing and no sales"], 0,
     "التجزئة المخفضة: هامش قليل ودوران عالي ومخزون سريع وتحصيل فوري.");
@@ -285,6 +285,18 @@
   Q("a27", "analysis", "Sales growth is +13.7%, but net profit falls by 38.7%. A reasonable comment is:",
     ["Costs and financing costs grew faster than revenue", "The company is more efficient", "Interest has fallen", "Tax has disappeared"], 0,
     "الربح نزل رغم زيادة المبيعات يعني المصروفات (والفوايد) زادت أسرع.");
+  Q("a28", "analysis", "A question defines invested capital as equity + long-term bank loans + short-term bank loans - cash. What should you do?",
+    ["Use the definition given in the question", "Always use equity + non-current liabilities anyway", "Use total assets", "Ignore the cash"], 0,
+    "لو السؤال محدد التعريف، استخدمه (محاضرة 10/12).");
+  Q("a29", "analysis", "Equity 500, long-term bank loans 200, short-term bank loans 100, cash 50, EBIT 150. Using invested capital = equity + bank loans - cash, pre-tax ROIC is:",
+    ["20%", "18.8%", "30%", "21.4%"], 0,
+    "رأس المال المستثمر = 500 + 200 + 100 - 50 = 750. و150 / 750 = 20%.");
+  Q("a30", "analysis", "Why might an analyst calculate an adjusted ROIC that excludes restructuring costs?",
+    ["These costs are not expected to recur, so the adjusted figure helps to forecast future performance", "To pay less tax", "Because restructuring costs are not real costs", "To reduce the invested capital"], 0,
+    "تكاليف استثنائية مش هتتكرر، فالرقم المعدل أنفع للتوقع.");
+  Q("a31", "analysis", "In vertical analysis an asset falls from 72% to 60% of total assets. This means:",
+    ["Its weight fell; you must check the absolute amount to know whether it decreased", "Its amount certainly fell by 12%", "Total assets certainly fell", "The company sold it"], 0,
+    "النسبة ممكن تقل والرقم المطلق يزيد. قارن الاتنين.");
 
   /* ---------- 5. Capital budgeting ---------- */
   Q("c01", "capital", "The present value of 1,100 received in one year, with a discount rate of 10%, is:",
@@ -426,6 +438,7 @@
     ["Gearing ratio", "Non-current liabilities / (Equity + Non-current liabilities) x 100", "analysis"],
     ["Interest cover", "Operating profit / Interest payable (مرة)", "analysis"],
     ["ROIC = ?", "Operating margin x Invested capital turnover (Sales / invested capital)", "analysis"],
+    ["Adjusted ROIC", "ROIC بعد استبعاد التكاليف غير المتكررة (زي إعادة الهيكلة) من EBIT، عشان تتوقع الأداء الجاي.", "analysis"],
     ["Limits of ratios", "بتبين المشكلة مش سببها. لازم تقارن بالسنين اللي فاتت وبشركات نفس القطاع.", "analysis"],
     ["Present value", "PV = CF / (1 + r)^t", "capital"],
     ["NPV", "CF0 (سالب) + مجموع CFt / (1 + r)^t. نقبل لو NPV > 0.", "capital"],
