@@ -8,7 +8,8 @@
     ["05_capital-budgeting.html", "٥. الاستثمار"],
     ["06_exam-prep.html", "٦. تجهيز الامتحان"],
     ["07_example-exam.html", "٧. امتحانها النموذجي"],
-    ["08_practice.html", "٨. تدرّب"]
+    ["08_practice.html", "٨. تدرّب"],
+    ["09_cases.html", "٩. حالات 10/12"]
   ];
   var here = decodeURIComponent(location.pathname.split("/").pop()) || "index.html";
 
