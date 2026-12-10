@@ -4,6 +4,8 @@
   "use strict";
   var BANK = window.BANK || [], THEORY = window.THEORY || [], CARDS = window.CARDS || [], TOPICS = window.TOPICS || {};
   var KEY = "beg2026-progress";
+  var EN = document.documentElement.lang === "en";
+  function T(ar, en) { return EN ? en : ar; }
 
   /* ---------- small helpers ---------- */
   function h(tag, props) {
@@ -78,7 +80,7 @@
         for (var j = 0; j < all.length; j++) { all[j].disabled = true; if (j === right) all[j].classList.add("right"); }
         if (!ok) b.classList.add("wrong");
         fb.hidden = false; fb.className = "fb " + (ok ? "ok" : "bad");
-        fb.textContent = (ok ? "صح. " : "غلط. الصح هو " + String.fromCharCode(65 + right) + ". ") + q.e;
+        fb.textContent = (ok ? T("صح. ", "Correct. ") : T("غلط. الصح هو ", "Wrong. The answer is ") + String.fromCharCode(65 + right) + ". ") + q.e;
         if (onDone) onDone(ok);
       });
       list.appendChild(b);
@@ -95,24 +97,24 @@
     function round() {
       host.innerHTML = "";
       var done = 0, good = 0, qs = pickQuestions(pool, n);
-      var score = h("div", { class: "score" }, "جاوب على " + qs.length + " أسئلة. الغلط بيتكرر معاك في الجولات الجاية.");
-      host.appendChild(h("h2", null, "اختبر نفسك"));
+      var score = h("div", { class: "score" }, T("جاوب على ", "Answer ") + qs.length + T(" أسئلة. الغلط بيتكرر معاك في الجولات الجاية.", " questions. Mistakes come back in later rounds."));
+      host.appendChild(h("h2", null, T("اختبر نفسك", "Test yourself")));
       host.appendChild(score);
       qs.forEach(function (q, i) {
         var el = questionEl(q, function (ok) {
           done++; if (ok) good++;
-          score.textContent = "الإجابات الصحيحة: " + good + " من " + done + " (من " + qs.length + ")";
+          score.textContent = T("الإجابات الصحيحة: ", "Correct answers: ") + good + T(" من ", " of ") + done + T(" (من ", " (out of ") + qs.length + ")";
           if (done === qs.length) {
             host.appendChild(h("div", { class: "box " + (good === qs.length ? "tip" : "extra") },
-              h("span", { class: "tag" }, "النتيجة: " + good + " / " + qs.length),
-              good === qs.length ? "ممتاز. فيه أسئلة أكتر في صفحة التدريب." : "راجع الأجزاء اللي غلطت فيها في الصفحة، وجرب جولة جديدة."));
+              h("span", { class: "tag" }, T("النتيجة: ", "Score: ") + good + " / " + qs.length),
+              good === qs.length ? T("ممتاز. فيه أسئلة أكتر في صفحة التدريب.", "Excellent. There are more questions on the practice page.") : T("راجع الأجزاء اللي غلطت فيها في الصفحة، وجرب جولة جديدة.", "Review the parts you got wrong on this page and try a new round.")));
           }
         });
-        host.appendChild(h("div", { class: "card" }, h("b", { class: "qno" }, "سؤال " + (i + 1)), el));
+        host.appendChild(h("div", { class: "card" }, h("b", { class: "qno" }, T("سؤال ", "Question ") + (i + 1)), el));
       });
       host.appendChild(h("div", { class: "row" },
-        h("button", { class: "btn", type: "button", onclick: round }, "جولة جديدة"),
-        h("a", { class: "btn alt", href: "08_practice.html#quiz-" + topic }, "كل أسئلة الموضوع")));
+        h("button", { class: "btn", type: "button", onclick: round }, T("جولة جديدة", "New round")),
+        h("a", { class: "btn alt", href: "08_practice.html#quiz-" + topic }, T("كل أسئلة الموضوع", "All questions on this topic"))));
     }
     round();
   }
@@ -124,7 +126,7 @@
     fields.forEach(function (f) {
       var input;
       if (f.type === "choice") {
-        input = h("select", { class: "inp" }, h("option", { value: "" }, "اختار"),
+        input = h("select", { class: "inp" }, h("option", { value: "" }, T("اختار", "Choose")),
           f.options.map(function (o) { return h("option", { value: o }, o); }));
       } else {
         input = h("input", { class: "inp", type: "text", inputmode: "decimal", dir: "ltr", autocomplete: "off", placeholder: f.unit || "" });
@@ -143,7 +145,7 @@
       else { var v = parseNum(r.input.value); ok = !isNaN(v) && Math.abs(v - f.ans) <= (f.tol == null ? 1 : f.tol); }
       var shown = f.type === "choice" ? f.ans : (f.unit === "%" ? f.ans.toFixed(2) + "%" : (Math.abs(f.ans) < 100 && f.ans % 1 ? f.ans.toFixed(2) : fmt(f.ans)));
       r.res.className = "res " + (ok ? "ok" : "bad");
-      r.res.textContent = ok ? " ✓ صح" : (reveal ? " ✗ الصح: " + shown : " ✗");
+      r.res.textContent = ok ? T(" ✓ صح", " ✓ Correct") : (reveal ? T(" ✗ الصح: ", " ✗ Correct: ") + shown : " ✗");
       r.input.disabled = !!reveal;
       out.push({ ok: ok, pts: ok ? (f.pts == null ? 1 : f.pts) : 0, max: f.pts == null ? 1 : f.pts });
     });
@@ -184,7 +186,7 @@
       var keys = shuffle(Object.keys(ratios)).slice(0, 4);
       var fields = keys.map(function (k) { return { id: k, label: ratios[k].name + (ratios[k].unit === "%" ? " (%)" : " (times)"), ans: ratios[k].ans, tol: ratios[k].tol, unit: ratios[k].unit }; });
       var desc = h("div", null,
-        h("p", null, "احسب النسب المطلوبة (قرّب لرقمين عشريين). الأرقام بالألف يورو. استخدم أرصدة آخر السنة زي أمثلة المحاضرة."),
+        h("p", null, T("احسب النسب المطلوبة (قرّب لرقمين عشريين). الأرقام بالألف يورو. استخدم أرصدة آخر السنة زي أمثلة المحاضرة.", "Calculate the ratios (two decimals). Figures in thousands of euros. Use year-end balances, as in the lecture examples.")),
         h("div", { class: "two" },
           finTable([["Income statement", "€000", "head"], ["Revenue", fmt(R)], ["Cost of sales", fmt(-cogs), "", "ind"], ["Gross profit", fmt(gp), "total"],
             ["Operating expenses", fmt(-opex), "", "ind"], ["Depreciation", fmt(-dep), "", "ind"], ["Operating profit", fmt(ebit), "total"],
@@ -195,7 +197,7 @@
         var r = ratios[k];
         return h("div", { class: "formula" }, r.name + " = " + r.f, h("br"), "= " + r.s + " = " + (r.unit === "%" ? r.ans.toFixed(2) + "%" : r.ans.toFixed(2) + " times"));
       }));
-      return { title: "نسب مالية", desc: desc, fields: fields, solution: sol };
+      return { title: T("نسب مالية", "Financial ratios"), desc: desc, fields: fields, solution: sol };
     }
   }
 
@@ -221,8 +223,8 @@
         h("div", { class: "formula" }, "PV1 = " + c1 + " / " + d.toFixed(2) + " = " + pv1.toFixed(1), h("br"), "PV2 = " + c2 + " / " + d.toFixed(2) + "² = " + pv2.toFixed(1), h("br"), "PV3 = " + c3 + " / " + d.toFixed(2) + "³ = " + pv3.toFixed(1)),
         h("div", { class: "formula" }, "NPV = -" + I + " + " + pv1.toFixed(1) + " + " + pv2.toFixed(1) + " + " + pv3.toFixed(1) + " = " + npv.toFixed(1)),
         h("div", { class: "formula" }, "Cumulative cash: " + (-I) + " → " + (c1 - I) + " → " + (c1 + c2 - I) + " → " + (c1 + c2 + c3 - I) + "  ⇒ payback in year " + pb),
-        h("p", null, npv > 0 ? "NPV موجبة، فالمشروع بيدي أكتر من العائد المطلوب " + r + "% ونقبله." : "NPV سالبة، فالمشروع ما بيغطيش العائد المطلوب " + r + "% ونرفضه."));
-      return { title: "NPV وPayback", desc: desc, fields: fields, solution: sol };
+        h("p", null, npv > 0 ? T("NPV موجبة، فالمشروع بيدي أكتر من العائد المطلوب ", "NPV is positive: the project earns more than the required ") + r + T("% ونقبله.", "% return, so we accept it.") : T("NPV سالبة، فالمشروع ما بيغطيش العائد المطلوب ", "NPV is negative: the project does not cover the required ") + r + T("% ونرفضه.", "% return, so we reject it.")));
+      return { title: T("NPV وPayback", "NPV and payback"), desc: desc, fields: fields, solution: sol };
     }
   }
 
@@ -271,8 +273,8 @@
         h("div", { class: "two" },
           finTable([["ASSETS", "€", "head"], ["Machine (net)", fmt(nbv)], ["Inventories", fmt(inv)], ["Trade receivables (" + fmt(recTot) + " - " + fmt(C) + ")", fmt(rec)], ["Cash", fmt(cash)], ["Total assets", fmt(ta), "total"]]),
           finTable([["EQUITY AND LIABILITIES", "€", "head"], ["Owners' capital", fmt(E)], ["Net income", fmt(ni)], ["Bank loan", fmt(L)], ["Trade payables (" + fmt(payTot) + " - " + fmt(D) + ")", fmt(pay)], ["Tax payable", fmt(tax)], ["Total", fmt(tl), "total"]])),
-        h("p", null, "الميزانية متوازنة: الأصول = الخصوم + حقوق الملكية."));
-      return { title: "قوائم مالية من عمليات", desc: desc, fields: fields, solution: sol };
+        h("p", null, T("الميزانية متوازنة: الأصول = الخصوم + حقوق الملكية.", "The balance sheet balances: assets = liabilities + equity.")));
+      return { title: T("قوائم مالية من عمليات", "Statements from transactions"), desc: desc, fields: fields, solution: sol };
     }
   }
 
@@ -287,7 +289,7 @@
     var A = stmt(Ra, EBa, Ia), Bq = stmt(Rb, EBb, Ib);
     var roeA = A.ni / Ea * 100, roeB = Bq.ni / Eb * 100, roicA = EBa / (Ea + Na) * 100, roicB = EBb / (Eb + Nb) * 100;
     var desc = h("div", null,
-      h("p", null, "شركة بتوسع. الأرقام بالألف يورو. احسب ROE وROIC للسنتين (بالنسبة المئوية، رقمين عشريين)، وبعدين اكتب تعليقك."),
+      h("p", null, T("شركة بتوسع. الأرقام بالألف يورو. احسب ROE وROIC للسنتين (بالنسبة المئوية، رقمين عشريين)، وبعدين اكتب تعليقك.", "A company is expanding. Figures in thousands of euros. Calculate ROE and ROIC for both years (as percentages, two decimals), then write your comment.")),
       h("div", { class: "scroll" }, h("table", { class: "fin" },
         h("tr", { class: "head" }, h("td", null, "€000"), h("td", { class: "n" }, "Year 1"), h("td", { class: "n" }, "Year 2")),
         [["Revenue", A.R, Bq.R], ["Operating profit", EBa, EBb], ["Interest expense", -Ia, -Ib], ["Profit before tax", A.pbt, Bq.pbt], ["Tax (30%)", -A.tax, -Bq.tax], ["Profit for the year", A.ni, Bq.ni], ["Equity", Ea, Eb], ["Non-current liabilities", Na, Nb]].map(function (r) {
@@ -309,7 +311,7 @@
     var sol = h("div", null,
       h("div", { class: "formula" }, "ROE 1 = " + A.ni + " / " + Ea + " = " + pct(roeA) + "   |   ROE 2 = " + Bq.ni + " / " + Eb + " = " + pct(roeB), h("br"),
         "ROIC 1 = " + EBa + " / (" + Ea + " + " + Na + ") = " + pct(roicA) + "   |   ROIC 2 = " + EBb + " / (" + Eb + " + " + Nb + ") = " + pct(roicB)));
-    return { title: "ROE وROIC مع تعليق", desc: desc, fields: fields, solution: sol, comment: { model: model, points: points } };
+    return { title: T("ROE وROIC مع تعليق", "ROE and ROIC with a comment"), desc: desc, fields: fields, solution: sol, comment: { model: model, points: points } };
   }
 
   /* ---------- a problem card (generator + fields + check + solution) ---------- */
@@ -324,13 +326,13 @@
         h("div", { class: "row" },
           h("button", { class: "btn", type: "button", onclick: function () {
             var g = gradeFields(f.refs, false), okc = g.filter(function (x) { return x.ok; }).length;
-            summary.textContent = "صح " + okc + " من " + g.length + (okc === g.length ? ". ممتاز." : ". جرب تاني أو اعرض الحل.");
-          } }, "تحقق"),
+            summary.textContent = T("صح ", "Correct: ") + okc + T(" من ", " of ") + g.length + (okc === g.length ? T(". ممتاز.", ". Excellent.") : T(". جرب تاني أو اعرض الحل.", ". Try again or show the solution."));
+          } }, T("تحقق", "Check")),
           h("button", { class: "btn alt", type: "button", onclick: function () {
             var g = gradeFields(f.refs, true), okc = g.filter(function (x) { return x.ok; }).length;
-            summary.textContent = "صح " + okc + " من " + g.length; sol.hidden = false;
-          } }, "اعرض الحل"),
-          h("button", { class: "btn alt", type: "button", onclick: fresh }, "تمرين جديد"))));
+            summary.textContent = T("صح ", "Correct: ") + okc + T(" من ", " of ") + g.length; sol.hidden = false;
+          } }, T("اعرض الحل", "Show solution")),
+          h("button", { class: "btn alt", type: "button", onclick: fresh }, T("تمرين جديد", "New exercise")))));
       host.appendChild(sol);
     }
     fresh();
@@ -339,7 +341,7 @@
 
   /* ---------- the practice page ---------- */
   function practicePage(root) {
-    var tabs = [["quiz", "اختبارات"], ["cards", "بطاقات مراجعة"], ["calc", "تمارين حسابية"], ["exam", "امتحان تجريبي"], ["progress", "تقدمي"]];
+    var tabs = [["quiz", T("اختبارات", "Quizzes")], ["cards", T("بطاقات مراجعة", "Flashcards")], ["calc", T("تمارين حسابية", "Calculations")], ["exam", T("امتحان تجريبي", "Mock exam")], ["progress", T("تقدمي", "My progress")]];
     var bar = h("div", { class: "tabs" }), pane = h("div", { class: "pane" });
     root.appendChild(bar); root.appendChild(pane);
     var timer = null;
@@ -364,7 +366,7 @@
   }
 
   function quizTab(pane, preset) {
-    var choices = [["all", "كل المواضيع"]].concat(Object.keys(TOPICS).map(function (k) { return [k, TOPICS[k][0]]; })).concat([["wrong", "الغلطات بتاعتي"]]);
+    var choices = [["all", T("كل المواضيع", "All topics")]].concat(Object.keys(TOPICS).map(function (k) { return [k, TOPICS[k][0]]; })).concat([["wrong", T("الغلطات بتاعتي", "My mistakes")]]);
     var sel = preset && (preset === "wrong" || TOPICS[preset]) ? preset : "all", N = 10;
     var area = h("div");
     var chips = h("div", { class: "chips" });
@@ -373,7 +375,7 @@
         sel = c[0]; [].forEach.call(chips.children, function (x) { x.className = "chip" + (x.getAttribute("data-c") === sel ? " on" : ""); }); start();
       } }, c[1]));
     });
-    pane.appendChild(h("p", { class: "lead" }, "اختار موضوع. كل جولة " + N + " أسئلة، وبتعرضلك الغلط والأقل تدريباً الأول. الأسئلة بالإنجليزي زي الامتحان، والشرح بالعربي."));
+    pane.appendChild(h("p", { class: "lead" }, T("اختار موضوع. كل جولة ", "Choose a topic. Each round has ") + N + T(" أسئلة، وبتعرضلك الغلط والأقل تدريباً الأول. الأسئلة بالإنجليزي زي الامتحان، والشرح بالعربي.", " questions, showing wrong and least-practised ones first.")));
     pane.appendChild(chips); pane.appendChild(area);
     function start() {
       var pool = BANK.filter(function (q) {
@@ -382,21 +384,21 @@
         return q.topic === sel;
       });
       area.innerHTML = "";
-      if (!pool.length) { area.appendChild(h("div", { class: "box tip" }, h("span", { class: "tag" }, "مفيش أسئلة هنا"), sel === "wrong" ? "ما عندكش غلطات متسجلة. ابدأ جولة من أي موضوع." : "")); return; }
+      if (!pool.length) { area.appendChild(h("div", { class: "box tip" }, h("span", { class: "tag" }, T("مفيش أسئلة هنا", "No questions here")), sel === "wrong" ? T("ما عندكش غلطات متسجلة. ابدأ جولة من أي موضوع.", "You have no saved mistakes. Start a round on any topic.") : "")); return; }
       var qs = pickQuestions(pool, N), i = 0, good = 0, wrong = [];
       function next() {
         area.innerHTML = "";
         if (i >= qs.length) {
-          area.appendChild(h("div", { class: "box " + (good === qs.length ? "tip" : "extra") }, h("span", { class: "tag" }, "النتيجة: " + good + " / " + qs.length),
-            wrong.length ? h("div", null, "راجع الأسئلة دي: ", wrong.map(function (q) { return h("div", { class: "revq en" }, "• " + q.q + " → " + q.o[q.a]); })) : "كل الإجابات صح."));
-          area.appendChild(h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: start }, "جولة جديدة")));
+          area.appendChild(h("div", { class: "box " + (good === qs.length ? "tip" : "extra") }, h("span", { class: "tag" }, T("النتيجة: ", "Score: ") + good + " / " + qs.length),
+            wrong.length ? h("div", null, T("راجع الأسئلة دي: ", "Review these questions: "), wrong.map(function (q) { return h("div", { class: "revq en" }, "• " + q.q + " → " + q.o[q.a]); })) : T("كل الإجابات صح.", "All answers are correct.")));
+          area.appendChild(h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: start }, T("جولة جديدة", "New round"))));
           return;
         }
         var q = qs[i];
-        var nextBtn = h("button", { class: "btn", type: "button", onclick: function () { i++; next(); } }, i === qs.length - 1 ? "شوف النتيجة" : "التالي");
+        var nextBtn = h("button", { class: "btn", type: "button", onclick: function () { i++; next(); } }, i === qs.length - 1 ? T("شوف النتيجة", "See the score") : T("التالي", "Next"));
         nextBtn.hidden = true;
         area.appendChild(h("div", { class: "pbar" }, h("i", { style: "width:" + (i / qs.length * 100) + "%" })));
-        area.appendChild(h("div", { class: "card" }, h("b", { class: "qno" }, "سؤال " + (i + 1) + " من " + qs.length + "  ·  " + TOPICS[q.topic][0]),
+        area.appendChild(h("div", { class: "card" }, h("b", { class: "qno" }, T("سؤال ", "Question ") + (i + 1) + T(" من ", " of ") + qs.length + "  ·  " + TOPICS[q.topic][0]),
           questionEl(q, function (ok) { if (ok) good++; else wrong.push(q); nextBtn.hidden = false; })));
         area.appendChild(h("div", { class: "row" }, nextBtn));
       }
@@ -408,12 +410,12 @@
   function cardsTab(pane) {
     var topic = "all", deck = [], idx = 0, flipped = false;
     var area = h("div"), chips = h("div", { class: "chips" });
-    [["all", "الكل"]].concat(Object.keys(TOPICS).map(function (k) { return [k, TOPICS[k][0]]; })).forEach(function (c) {
+    [["all", T("الكل", "All")]].concat(Object.keys(TOPICS).map(function (k) { return [k, TOPICS[k][0]]; })).forEach(function (c) {
       chips.appendChild(h("button", { class: "chip" + (c[0] === topic ? " on" : ""), type: "button", "data-c": c[0], onclick: function () {
         topic = c[0]; [].forEach.call(chips.children, function (x) { x.className = "chip" + (x.getAttribute("data-c") === topic ? " on" : ""); }); build();
       } }, c[1]));
     });
-    pane.appendChild(h("p", { class: "lead" }, "اقرا الوش وحاول تفتكر الإجابة، بعدين اضغط على الكارت. اختار «عرفتها» أو «لسه». اللي «لسه» بيرجعلك."));
+    pane.appendChild(h("p", { class: "lead" }, T("اقرا الوش وحاول تفتكر الإجابة، بعدين اضغط على الكارت. اختار «عرفتها» أو «لسه». اللي «لسه» بيرجعلك.", "Read the front, try to recall the answer, then click the card. Choose \"I knew it\" or \"Not yet\". The \"Not yet\" cards come back.")));
     pane.appendChild(chips); pane.appendChild(area);
     function build() {
       deck = shuffle(CARDS.filter(function (c) { return topic === "all" || c[2] === topic; }));
@@ -423,46 +425,46 @@
     function draw() {
       area.innerHTML = "";
       var known = deck.filter(function (c) { return S.cards[c[0]]; }).length;
-      area.appendChild(h("div", { class: "score" }, "عرفت " + known + " من " + deck.length + " بطاقة"));
+      area.appendChild(h("div", { class: "score" }, T("عرفت ", "You knew ") + known + T(" من ", " of ") + deck.length + T(" بطاقة", " cards")));
       if (idx >= deck.length) {
-        area.appendChild(h("div", { class: "box tip" }, h("span", { class: "tag" }, "خلصت الدور"), known === deck.length ? "عرفت كل البطاقات في الموضوع ده." : "فاضل " + (deck.length - known) + " بطاقة «لسه»."));
-        area.appendChild(h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: build }, "دور جديد")));
+        area.appendChild(h("div", { class: "box tip" }, h("span", { class: "tag" }, T("خلصت الدور", "Round finished")), known === deck.length ? T("عرفت كل البطاقات في الموضوع ده.", "You knew all the cards in this topic.") : T("فاضل ", "Left: ") + (deck.length - known) + T(" بطاقة «لسه».", " cards marked \"Not yet\".")));
+        area.appendChild(h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: build }, T("دور جديد", "New round"))));
         return;
       }
       var c = deck[idx];
       var card = h("div", { class: "flash" + (flipped ? " back" : ""), onclick: function () { flipped = !flipped; draw(); } },
-        flipped ? h("div", { class: "fback" }, c[1]) : h("div", { class: "ffront en" }, c[0]), h("small", null, flipped ? "اضغط للرجوع" : "اضغط عشان تشوف الإجابة"));
+        flipped ? h("div", { class: "fback" }, c[1]) : h("div", { class: "ffront en" }, c[0]), h("small", null, flipped ? T("اضغط للرجوع", "Click to turn back") : T("اضغط عشان تشوف الإجابة", "Click to see the answer")));
       area.appendChild(card);
       area.appendChild(h("div", { class: "row" },
-        h("button", { class: "btn", type: "button", onclick: function () { S.cards[c[0]] = 1; save(); idx++; flipped = false; draw(); } }, "عرفتها"),
-        h("button", { class: "btn alt", type: "button", onclick: function () { delete S.cards[c[0]]; save(); idx++; flipped = false; draw(); } }, "لسه")));
+        h("button", { class: "btn", type: "button", onclick: function () { S.cards[c[0]] = 1; save(); idx++; flipped = false; draw(); } }, T("عرفتها", "I knew it")),
+        h("button", { class: "btn alt", type: "button", onclick: function () { delete S.cards[c[0]]; save(); idx++; flipped = false; draw(); } }, T("لسه", "Not yet"))));
     }
     build();
   }
 
   function calcTab(pane) {
     var gens = { ratios: genRatios, capital: genCapital, stmts: genStatements, q4: genQ4 };
-    var names = [["ratios", "نسب مالية"], ["q4", "ROE وROIC مع تعليق"], ["stmts", "قوائم من عمليات"], ["capital", "NPV وPayback"]];
+    var names = [["ratios", T("نسب مالية", "Financial ratios")], ["q4", T("ROE وROIC مع تعليق", "ROE and ROIC with a comment")], ["stmts", T("قوائم من عمليات", "Statements from transactions")], ["capital", T("NPV وPayback", "NPV and payback")]];
     var area = h("div"), chips = h("div", { class: "chips" }), cur = "ratios";
     names.forEach(function (n) {
       chips.appendChild(h("button", { class: "chip" + (n[0] === cur ? " on" : ""), type: "button", "data-c": n[0], onclick: function () {
         cur = n[0]; [].forEach.call(chips.children, function (x) { x.className = "chip" + (x.getAttribute("data-c") === cur ? " on" : ""); }); area.innerHTML = ""; area.appendChild(problemEl(gens[cur]));
       } }, n[1]));
     });
-    pane.appendChild(h("p", { class: "lead" }, "كل مرة بأرقام جديدة، فتقدر تتمرن كتير. اكتب الإجابة وانت بتحل على ورق الأول. «تحقق» بيقولك صح ولا غلط من غير ما يكشف الرقم، و«اعرض الحل» بيكشف الحل خطوة خطوة."));
+    pane.appendChild(h("p", { class: "lead" }, T("كل مرة بأرقام جديدة، فتقدر تتمرن كتير. اكتب الإجابة وانت بتحل على ورق الأول. «تحقق» بيقولك صح ولا غلط من غير ما يكشف الرقم، و«اعرض الحل» بيكشف الحل خطوة خطوة.", "New numbers every time, so you can practise a lot. Solve on paper first, then type the answers. \"Check\" tells you right or wrong without revealing the number; \"Show solution\" reveals it step by step.")));
     pane.appendChild(chips); pane.appendChild(area);
     area.appendChild(problemEl(gens[cur]));
   }
 
   function examTab(pane, setTimer, stopTimer) {
     var TOTAL = 90 * 60;
-    pane.appendChild(h("div", { class: "box exam" }, h("span", { class: "tag" }, "امتحان تجريبي بنفس شكل امتحان الدكتورة"),
+    pane.appendChild(h("div", { class: "box exam" }, h("span", { class: "tag" }, T("امتحان تجريبي بنفس شكل امتحان الدكتورة", "Mock exam in the same format as the professor's exam")),
       h("ul", null,
-        h("li", null, "90 دقيقة، 32 درجة: 6 MCQ (6)، سؤالين نظري (4 + 4)، Q3 قوائم من عمليات (10)، Q4 ROE وROIC مع تعليق (8)."),
-        h("li", null, "الأسئلة والأرقام بتتولد عشوائي كل مرة، وهي من تأليفي مش من الدكتورة."),
-        h("li", null, "المقال والتعليق بتصححهم انت بنفسك بعد التسليم قصاد الإجابة النموذجية ونقط الإجابة."),
-        h("li", null, "التقدم محفوظ على المتصفح ده بس."))));
-    pane.appendChild(h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: begin }, "ابدأ الامتحان")));
+        h("li", null, T("90 دقيقة، 32 درجة: 6 MCQ (6)، سؤالين نظري (4 + 4)، Q3 قوائم من عمليات (10)، Q4 ROE وROIC مع تعليق (8).", "90 minutes, 32 marks: 6 MCQ (6), two theory questions (4 + 4), Q3 statements from transactions (10), Q4 ROE and ROIC with a comment (8).")),
+        h("li", null, T("الأسئلة والأرقام بتتولد عشوائي كل مرة، وهي من تأليفي مش من الدكتورة.", "Questions and numbers are generated at random each time; they are written for this guide, not by the professor.")),
+        h("li", null, T("المقال والتعليق بتصححهم انت بنفسك بعد التسليم قصاد الإجابة النموذجية ونقط الإجابة.", "After submitting, you mark the theory and the comment yourself against the model answer and its points.")),
+        h("li", null, T("التقدم محفوظ على المتصفح ده بس.", "Progress is saved in this browser only.")))));
+    pane.appendChild(h("div", { class: "row" }, h("button", { class: "btn", type: "button", onclick: begin }, T("ابدأ الامتحان", "Start the exam"))));
 
     function begin() {
       pane.innerHTML = "";
@@ -476,7 +478,7 @@
       th[1] = pickQuestions(THEORY.filter(function (x) { return x !== th[0] && (x.topic === "analysis" || x.topic === "capital" || x.topic === "statements"); }), 1)[0];
       var q3 = genStatements(), q4 = genQ4();
       var clock = h("span", { class: "clock" }, "90:00");
-      var bar = h("div", { class: "timer" }, h("span", null, "الوقت المتبقي: "), clock);
+      var bar = h("div", { class: "timer" }, h("span", null, T("الوقت المتبقي: ", "Time left: ")), clock);
       pane.appendChild(bar);
 
       /* part 1 */
@@ -515,7 +517,7 @@
       pane.appendChild(h("div", { class: "card" }, q4.desc, f4.el, ta4));
 
       var result = h("div");
-      var submitBtn = h("button", { class: "btn", type: "button", onclick: function () { finish(); } }, "سلّم الامتحان");
+      var submitBtn = h("button", { class: "btn", type: "button", onclick: function () { finish(); } }, T("سلّم الامتحان", "Submit the exam"));
       pane.appendChild(h("div", { class: "row" }, submitBtn)); pane.appendChild(result);
 
       function tick() {
@@ -537,27 +539,27 @@
           r.btns.forEach(function (b, j) { b.disabled = true; if (j === right) b.classList.add("right"); });
           if (!ok && r.get() >= 0) r.btns[r.order.indexOf(r.get())].classList.add("wrong");
           r.fb.hidden = false; r.fb.className = "fb " + (ok ? "ok" : "bad");
-          r.fb.textContent = (ok ? "صح. " : (r.get() < 0 ? "ما جاوبتش. الصح هو " : "غلط. الصح هو ") + String.fromCharCode(65 + right) + ". ") + r.q.e;
+          r.fb.textContent = (ok ? T("صح. ", "Correct. ") : (r.get() < 0 ? T("ما جاوبتش. الصح هو ", "Not answered. The answer is ") : T("غلط. الصح هو ", "Wrong. The answer is ")) + String.fromCharCode(65 + right) + ". ") + r.q.e;
         });
         gradeFields(f3.refs, true).forEach(function (g) { pts.q3 += g.pts; });
         gradeFields(f4.refs, true).forEach(function (g) { pts.q4 += g.pts; });
-        pane.appendChild(h("h2", null, "الحل والتصحيح"));
+        pane.appendChild(h("h2", null, T("الحل والتصحيح", "Solutions and marking")));
         var sols = h("div");
-        sols.appendChild(h("h3", null, "Part 3: الحل"));
+        sols.appendChild(h("h3", null, T("Part 3: الحل", "Part 3: solution")));
         sols.appendChild(h("div", { class: "model" }, q3.solution));
-        sols.appendChild(h("h3", null, "Part 4: الحل"));
+        sols.appendChild(h("h3", null, T("Part 4: الحل", "Part 4: solution")));
         sols.appendChild(h("div", { class: "model" }, q4.solution));
         result.appendChild(sols);
 
         var selfBlocks = [];
         function selfBlock(title, model, points) {
           var checks = points.map(function (p) { return h("label", { class: "chk en" }, h("input", { type: "checkbox" }), " " + p); });
-          var wrap = h("div", { class: "card" }, h("h4", null, title), h("div", { class: "model en", html: model }), h("p", null, "اعمل علامة على النقط اللي إجابتك غطتها:"), checks);
+          var wrap = h("div", { class: "card" }, h("h4", null, title), h("div", { class: "model en", html: model }), h("p", null, T("اعمل علامة على النقط اللي إجابتك غطتها:", "Tick the points your answer covered:")), checks);
           selfBlocks.push({ checks: checks, n: points.length });
           return wrap;
         }
-        th.forEach(function (x, i) { result.appendChild(selfBlock("Theory " + (i + 1) + ": الإجابة النموذجية", x.m, x.pts)); });
-        result.appendChild(selfBlock("Part 4: تعليقك قصاد الإجابة النموذجية", q4.comment.model, q4.comment.points));
+        th.forEach(function (x, i) { result.appendChild(selfBlock("Theory " + (i + 1) + T(": الإجابة النموذجية", ": model answer"), x.m, x.pts)); });
+        result.appendChild(selfBlock(T("Part 4: تعليقك قصاد الإجابة النموذجية", "Part 4: your comment against the model answer"), q4.comment.model, q4.comment.points));
         var out = h("div", { class: "box extra" });
         function total() {
           var sc = selfBlocks.map(function (b) {
@@ -566,11 +568,11 @@
           });
           var sum = pts.mcq + pts.q3 + pts.q4 + sc[0] + sc[1] + sc[2];
           out.innerHTML = "";
-          out.appendChild(h("span", { class: "tag" }, "النتيجة التقريبية: " + sum + " / 32"));
+          out.appendChild(h("span", { class: "tag" }, T("النتيجة التقريبية: ", "Approximate score: ") + sum + " / 32"));
           out.appendChild(h("table", null,
-            h("tr", null, h("th", null, "الجزء"), h("th", null, "الدرجة")),
-            [["MCQ", pts.mcq + " / 6"], ["Theory 1", sc[0] + " / 4"], ["Theory 2", sc[1] + " / 4"], ["Q3 (قوائم)", pts.q3 + " / 10"], ["Q4 أرقام", pts.q4 + " / 4"], ["Q4 تعليق", sc[2] + " / 4"]].map(function (r) { return h("tr", null, h("td", null, r[0]), h("td", { class: "num" }, r[1])); })));
-          out.appendChild(h("p", null, "الوقت المستخدم: " + used + " دقيقة. تصحيح النظري والتعليق ذاتي، فاعتبر الرقم تقدير."));
+            h("tr", null, h("th", null, T("الجزء", "Part")), h("th", null, T("الدرجة", "Marks"))),
+            [["MCQ", pts.mcq + " / 6"], ["Theory 1", sc[0] + " / 4"], ["Theory 2", sc[1] + " / 4"], [T("Q3 (قوائم)", "Q3 (statements)"), pts.q3 + " / 10"], [T("Q4 أرقام", "Q4 figures"), pts.q4 + " / 4"], [T("Q4 تعليق", "Q4 comment"), sc[2] + " / 4"]].map(function (r) { return h("tr", null, h("td", null, r[0]), h("td", { class: "num" }, r[1])); })));
+          out.appendChild(h("p", null, T("الوقت المستخدم: ", "Time used: ") + used + T(" دقيقة. تصحيح النظري والتعليق ذاتي، فاعتبر الرقم تقدير.", " minutes. You mark the theory and the comment yourself, so treat this as an estimate.")));
           return sum;
         }
         result.appendChild(out);
@@ -579,16 +581,16 @@
         result.appendChild(h("div", { class: "row" },
           h("button", { class: "btn", type: "button", onclick: function () {
             S.exams.push({ d: new Date().toISOString().slice(0, 10), s: sum, m: 32, min: used }); save();
-            this.disabled = true; this.textContent = "اتحفظ";
-          } }, "احفظ النتيجة في تقدمي"),
-          h("button", { class: "btn alt", type: "button", onclick: function () { location.hash = "exam"; location.reload(); } }, "امتحان جديد")));
+            this.disabled = true; this.textContent = T("اتحفظ", "Saved");
+          } }, T("احفظ النتيجة في تقدمي", "Save to my progress")),
+          h("button", { class: "btn alt", type: "button", onclick: function () { location.hash = "exam"; location.reload(); } }, T("امتحان جديد", "New exam"))));
         out.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
   }
 
   function progressTab(pane, show) {
-    var tbl = h("table", null, h("tr", null, h("th", null, "الموضوع"), h("th", null, "اتجاوب"), h("th", null, "نسبة الصح"), h("th", null, "غلطات حالياً")));
+    var tbl = h("table", null, h("tr", null, h("th", null, T("الموضوع", "Topic")), h("th", null, T("اتجاوب", "Answered")), h("th", null, T("نسبة الصح", "Correct %")), h("th", null, T("غلطات حالياً", "Current mistakes"))));
     var totalQ = 0, totalSeen = 0;
     Object.keys(TOPICS).forEach(function (k) {
       var qs = BANK.filter(function (q) { return q.topic === k; }), seen = 0, r = 0, w = 0, cur = 0;
@@ -598,19 +600,19 @@
         h("td", { class: "num" }, (r + w) ? Math.round(r / (r + w) * 100) + "%" : "-"), h("td", { class: "num" }, String(cur))));
     });
     var knownCards = CARDS.filter(function (c) { return S.cards[c[0]]; }).length;
-    pane.appendChild(h("p", { class: "lead" }, "التقدم بيتحفظ على المتصفح ده بس. لو فتحت من جهاز تاني هتبدأ من الصفر."));
+    pane.appendChild(h("p", { class: "lead" }, T("التقدم بيتحفظ على المتصفح ده بس. لو فتحت من جهاز تاني هتبدأ من الصفر.", "Progress is saved in this browser only. On another device you start from zero.")));
     pane.appendChild(h("div", { class: "scroll" }, tbl));
-    pane.appendChild(h("div", { class: "box key" }, h("span", { class: "tag" }, "بطاقات المراجعة"), "عرفت " + knownCards + " من " + CARDS.length + " بطاقة."));
+    pane.appendChild(h("div", { class: "box key" }, h("span", { class: "tag" }, T("بطاقات المراجعة", "Flashcards")), T("عرفت ", "You knew ") + knownCards + T(" من ", " of ") + CARDS.length + T(" بطاقة.", " cards.")));
     var ex = S.exams.slice(-8).reverse();
-    pane.appendChild(h("h3", null, "الامتحانات التجريبية"));
-    if (!ex.length) pane.appendChild(h("p", null, "لسه ما سلمتش امتحان تجريبي."));
-    else pane.appendChild(h("div", { class: "scroll" }, h("table", null, h("tr", null, h("th", null, "التاريخ"), h("th", null, "الدرجة"), h("th", null, "الوقت")),
-      ex.map(function (e) { return h("tr", null, h("td", { class: "num" }, e.d), h("td", { class: "num" }, e.s + " / " + e.m), h("td", { class: "num" }, e.min + " د")); }))));
+    pane.appendChild(h("h3", null, T("الامتحانات التجريبية", "Mock exams")));
+    if (!ex.length) pane.appendChild(h("p", null, T("لسه ما سلمتش امتحان تجريبي.", "You have not submitted a mock exam yet.")));
+    else pane.appendChild(h("div", { class: "scroll" }, h("table", null, h("tr", null, h("th", null, T("التاريخ", "Date")), h("th", null, T("الدرجة", "Marks")), h("th", null, T("الوقت", "Time"))),
+      ex.map(function (e) { return h("tr", null, h("td", { class: "num" }, e.d), h("td", { class: "num" }, e.s + " / " + e.m), h("td", { class: "num" }, e.min + T(" د", " min"))); }))));
     pane.appendChild(h("div", { class: "row" },
-      h("button", { class: "btn", type: "button", onclick: function () { location.hash = "quiz-wrong"; } }, "راجع غلطاتي"),
+      h("button", { class: "btn", type: "button", onclick: function () { location.hash = "quiz-wrong"; } }, T("راجع غلطاتي", "Review my mistakes")),
       h("button", { class: "btn alt", type: "button", onclick: function () {
-        if (confirm("تمسح كل التقدم المحفوظ؟")) { S = { q: {}, cards: {}, exams: [] }; save(); location.reload(); }
-      } }, "امسح التقدم")));
+        if (confirm(T("تمسح كل التقدم المحفوظ؟", "Delete all saved progress?"))) { S = { q: {}, cards: {}, exams: [] }; save(); location.reload(); }
+      } }, T("امسح التقدم", "Delete progress"))));
   }
 
   /* ---------- start ---------- */

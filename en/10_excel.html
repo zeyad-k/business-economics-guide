@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Excel for financial statements</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>10. Working with Excel sheets</h1>
+<p class="lead">How to read and build an Excel sheet of financial statements: from the first cell to the ratios.</p>
+<div class="box warn"><span class="tag">Important</span>The exam is <b>without a computer</b> (10/12 lecture). Excel here is for practice and for the lecture cases. The formula you type in Excel is the one you will write by hand in the exam.</div>
+
+<h2 id="basics">1) The basics in 5 minutes</h2>
+<ul>
+<li>Every cell has an address: the column letter and the row number. <bdi dir="ltr"><code>B2</code></bdi> means column B, row 2.</li>
+<li>Every formula starts with <bdi dir="ltr"><code>=</code></bdi>. Without it Excel treats it as text.</li>
+<li>Operations: <bdi dir="ltr"><code>+</code></bdi>, <bdi dir="ltr"><code>-</code></bdi>, <bdi dir="ltr"><code>*</code></bdi> to multiply and <bdi dir="ltr"><code>/</code></bdi> to divide; brackets set the order.</li>
+<li>Type the <b>cell address</b>, not the number: <bdi dir="ltr"><code>=B13/G19</code></bdi>, not <bdi dir="ltr"><code>=13500/123500</code></bdi>. Then if a number changes, the result updates by itself.</li>
+<li>Drag the small square at the corner of a cell to copy the formula to the other years.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>Formula</th><th>What it does</th></tr>
+<tr><td><bdi dir="ltr"><code>=SUM(B18:B20)</code></bdi></td><td>Adds B18 to B20</td></tr>
+<tr><td><bdi dir="ltr"><code>=B2-B5</code></bdi></td><td>Subtracts one cell from another</td></tr>
+<tr><td><bdi dir="ltr"><code>=B9/B2</code></bdi></td><td>Divides: operating profit margin</td></tr>
+<tr><td><bdi dir="ltr"><code>=ABS(B28-G28)</code></bdi></td><td>The value without its sign, useful to check a difference</td></tr>
+</table></div>
+
+<h2 id="dollar">2) The $ sign: fixing a cell</h2>
+<p>When you copy a formula, its addresses move with it. The <bdi dir="ltr"><code>$</code></bdi> sign fixes them.</p>
+<div class="scroll"><table>
+<tr><th>Written as</th><th>When copied</th></tr>
+<tr><td><bdi dir="ltr"><code>B3</code></bdi></td><td>Column and row both move</td></tr>
+<tr><td><bdi dir="ltr"><code>$B$3</code></bdi></td><td>Completely fixed</td></tr>
+<tr><td><bdi dir="ltr"><code>B$3</code></bdi></td><td>Row fixed, column moves</td></tr>
+<tr><td><bdi dir="ltr"><code>$B3</code></bdi></td><td>Column fixed, row moves</td></tr>
+</table></div>
+<p>In <b>vertical analysis</b> every item of a year is divided by the revenue of the same year. Write <bdi dir="ltr"><code>=B3/B$2</code></bdi> once and drag it down and right: row 2 (revenue) stays fixed and the column changes with the year.</p>
+<p class="lead">On the keyboard: press <bdi>F4</bdi> while typing the address to add <bdi>$</bdi>.</p>
+
+<h2 id="layout">3) Lay out the sheet properly</h2>
+<ol>
+<li><b>The original figures on their own</b> (income statement and balance sheet), one year per column.</li>
+<li><b>Calculations in a separate place</b>, pointing to the original figures.</li>
+<li>Write the name of each row and its unit (thousands of euros, or %).</li>
+<li>Add a <b>check row</b>: <bdi dir="ltr"><code>=Total assets - Total equity and liabilities</code></bdi> must give zero.</li>
+</ol>
+
+<h2 id="recipes">4) Formulas for financial analysis</h2>
+<p>These addresses come from the professor's sheet for case 1 (<a href="09_cases.html">page 09</a>): year 1 is in column B for income and assets, and in G for liabilities.</p>
+<div class="scroll"><table>
+<tr><th>Ratio</th><th>Formula</th><th>Meaning</th></tr>
+<tr><td>Horizontal analysis</td><td><bdi dir="ltr"><code>=(C2-B2)/B2</code></bdi></td><td>Change on the previous year</td></tr>
+<tr><td>Vertical analysis (income)</td><td><bdi dir="ltr"><code>=B5/B$2</code></bdi></td><td>Item / revenue</td></tr>
+<tr><td>Vertical analysis (assets)</td><td><bdi dir="ltr"><code>=B18/B$28</code></bdi></td><td>Item / total assets</td></tr>
+<tr><td>EBIT without restructuring</td><td><bdi dir="ltr"><code>=B9-B8</code></bdi></td><td>B8 is negative, so subtracting it adds it back</td></tr>
+<tr><td>ROE</td><td><bdi dir="ltr"><code>=B13/G19</code></bdi></td><td>Profit / Equity</td></tr>
+<tr><td>Invested capital</td><td><bdi dir="ltr"><code>=G19+G21+G25-B25</code></bdi></td><td>Equity + bank loans − cash</td></tr>
+<tr><td>ROIC</td><td><bdi dir="ltr"><code>=B9/G29</code></bdi></td><td>EBIT / Invested capital</td></tr>
+<tr><td>Operating profit margin</td><td><bdi dir="ltr"><code>=B9/B2</code></bdi></td><td>EBIT / Revenue</td></tr>
+<tr><td>Invested capital turnover</td><td><bdi dir="ltr"><code>=B2/G29</code></bdi></td><td>Revenue / Invested capital</td></tr>
+<tr><td>Check</td><td><bdi dir="ltr"><code>=B49*B50</code></bdi></td><td>Margin × turnover = ROIC</td></tr>
+</table></div>
+<div class="box tip"><span class="tag">Percentages</span>Type <bdi dir="ltr"><code>=B13/G19</code></bdi> without multiplying by 100, then press the <b>%</b> button in Excel. If you multiply by 100 and then press %, the number comes out 100 times too big.</div>
+
+<h2 id="errors">5) Common errors</h2>
+<div class="scroll"><table>
+<tr><th>What you see</th><th>Cause and fix</th></tr>
+<tr><td><bdi dir="ltr"><code>#DIV/0!</code></bdi></td><td>You are dividing by an empty cell or zero. Check the address.</td></tr>
+<tr><td><bdi dir="ltr"><code>#VALUE!</code></bdi></td><td>A cell in the formula contains text instead of a number.</td></tr>
+<tr><td><bdi dir="ltr"><code>#REF!</code></bdi></td><td>The formula points to a deleted cell.</td></tr>
+<tr><td><bdi dir="ltr"><code>####</code></bdi></td><td>The column is too narrow. Widen it.</td></tr>
+<tr><td>The formula shows as text</td><td>The cell is formatted as text, or you forgot the =.</td></tr>
+<tr><td>A wrong result with no message</td><td>Usually the sign: expenses are entered as negatives, so you add them instead of subtracting.</td></tr>
+</table></div>
+<div class="box extra"><span class="tag">Added by me</span>If your Excel uses Italian settings (decimal comma <bdi>,</bdi>), separate function arguments with <bdi dir="ltr"><code>;</code></bdi> instead of <bdi dir="ltr"><code>,</code></bdi>, for example <bdi dir="ltr"><code>=IF(A1=0;0;B1/A1)</code></bdi>.</div>
+
+<div class="next"><a href="09_cases.html">← The 10/12 cases</a><a href="11_excel-sheets.html">Next: Course sheets →</a></div>
+</main>
+<script src="../guide.js"></script>
+</body>
+</html>

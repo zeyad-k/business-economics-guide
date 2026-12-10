@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · Course sheets</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>11. The course sheets and a practice file</h1>
+<p class="lead">Every Excel file of the course: what is in it and how to read it. At the end, a practice file that marks itself.</p>
+
+<h2 id="download">Practice file (made by me)</h2>
+<div class="box exam"><span class="tag">Download and practise</span>
+<p>A file with the data of case 2, an empty sheet for you to fill with formulas, a column showing <bdi>✓</bdi> or <bdi>✗</bdi>, and a solution sheet.</p>
+<p><a class="btn" href="../excel-practice.xlsx" download>Download excel-practice.xlsx</a></p>
+<ol>
+<li>Open the <bdi>Data</bdi> sheet and look at the statements.</li>
+<li>In the <bdi>Work</bdi> sheet fill the yellow cells with formulas, for example <bdi dir="ltr"><code>=Data!B3+Data!B6</code></bdi>. <bdi dir="ltr"><code>Data!</code></bdi> means "this cell is in the Data sheet".</li>
+<li>The <bdi>Check</bdi> column marks each row.</li>
+<li>The <bdi>Solution</bdi> sheet has the answers: click a cell to see its formula.</li>
+</ol>
+<p class="lead">The file opens in <bdi>Excel</bdi> or <bdi>Google Sheets</bdi>.</p>
+</div>
+
+<h2 id="session1">Practice session_1.xlsx: recording transactions</h2>
+<ul>
+<li><b>Practice 1:</b> a balance sheet in <bdi>T</bdi> form: assets on the left, liabilities and equity on the right. Every total is a formula, for example <bdi dir="ltr"><code>=SUM(R5:R7)</code></bdi> for non-current assets. Below it, equity = total assets − total liabilities.</li>
+<li><b>Practice 2:</b> each transaction has a line: <bdi>uses</bdi> (where it went) and <bdi>sources</bdi> (where it came from), then the balance sheet is built from the balances.</li>
+<li><b>Practice 3:</b> the text of transactions <bdi>a</bdi> to <bdi>g</bdi> is in column A; solve them the same way.</li>
+</ul>
+<div class="box warn"><span class="tag">Watch out</span>In the <bdi>OneDrive</bdi> copy of the file (<bdi>with practice 4</bdi>) the <bdi>Practice 1</bdi> sheet does not balance. Use the copy in <bdi>Materials to prepare</bdi>.</div>
+
+<h2 id="practice4">The Practice 4 files: with and without tax</h2>
+<p>The sheet is divided from left to right, and this is the main thing to understand:</p>
+<div class="scroll"><table>
+<tr><th>Columns</th><th>Contents</th></tr>
+<tr><td><bdi dir="ltr"><code>A – H</code></bdi></td><td>Each transaction with its date and what it affects</td></tr>
+<tr><td><bdi dir="ltr"><code>J – L</code></bdi></td><td>Uses: expenses and resources (partial, then total)</td></tr>
+<tr><td><bdi dir="ltr"><code>M – O</code></bdi></td><td>Sources: revenue, share capital and loans</td></tr>
+<tr><td><bdi dir="ltr"><code>Q – V</code></bdi></td><td>Balance sheet at 31.12</td></tr>
+<tr><td><bdi dir="ltr"><code>X – Z</code></bdi></td><td>Statement of revenue, expenses and profit for a period</td></tr>
+<tr><td><bdi dir="ltr"><code>AB – AC</code></bdi></td><td>Tax: the 40% rate, then the amount</td></tr>
+</table></div>
+<p><bdi>partial</bdi> is a sub-item and <bdi>total</bdi> is the group total. Tax is calculated as <bdi dir="ltr"><code>=Z14*0.4</code></bdi>, that is, profit before tax × 40%.</p>
+<p>The other file (<bdi>development of practice 4</bdi>) has the same transactions without the tax calculation; try that one first.</p>
+
+<h2 id="solarflow">SolarFlow Practice.xlsx: ratios and changes</h2>
+<ul>
+<li><b>Left:</b> <bdi>ROE</bdi> = <bdi dir="ltr"><code>=E4/E5</code></bdi> and <bdi>ROIC</bdi> = <bdi dir="ltr"><code>=E12/E13</code></bdi>, where <bdi dir="ltr"><code>E13 = E14 + E15</code></bdi> (equity + non-current liabilities).</li>
+<li><b>Right:</b> income statement and balance sheet for two years, with a <bdi>CHANGES</bdi> column = <bdi dir="ltr"><code>=(R3-Q3)/Q3</code></bdi>.</li>
+<li>In the 2024 balance sheet total assets are 871 but liabilities and equity add up to 877. A check row would have caught it.</li>
+</ul>
+<p>The full explanation is on <a href="04_analysis.html#solarflow">page 04</a>.</p>
+
+<h2 id="shipping">Practice on the shipping industry.xlsx: solution of case 1</h2>
+<div class="scroll"><table>
+<tr><th>Where</th><th>What</th></tr>
+<tr><td><bdi dir="ltr"><code>A – D (1–14)</code></bdi></td><td>Income statement; row 14: EBIT without restructuring costs</td></tr>
+<tr><td><bdi dir="ltr"><code>F – I (1–13)</code></bdi></td><td>Vertical analysis of the income statement</td></tr>
+<tr><td><bdi dir="ltr"><code>K – N (1–13)</code></bdi></td><td>Horizontal analysis of the income statement</td></tr>
+<tr><td><bdi dir="ltr"><code>A – I (15–29)</code></bdi></td><td>Balance sheet; row 29: invested capital</td></tr>
+<tr><td><bdi dir="ltr"><code>A – S (31–44)</code></bdi></td><td>Vertical and horizontal analysis of the balance sheet</td></tr>
+<tr><td><bdi dir="ltr"><code>46 – 51</code></bdi></td><td>ROE, ROIC, adjROIC, margin, turnover, check</td></tr>
+</table></div>
+<p>Figures in the Excel are shortened (240 instead of 240,000); the percentages are not affected. The solution is explained on <a href="09_cases.html">page 09</a>.</p>
+
+<div class="next"><a href="10_excel.html">← Excel basics</a><a href="index.html">Back to start →</a></div>
+</main>
+<script src="../guide.js"></script>
+</body>
+</html>

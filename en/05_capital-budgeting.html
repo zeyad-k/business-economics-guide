@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Capital Budgeting</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>5. Capital budgeting and investment appraisal tools</h1>
+<p class="lead">Source: the <bdi>Capital budgeting</bdi> slides and the first part of lecture 17. Transcript 17 stops while explaining <bdi>Present Value</bdi>; the rest here comes from the slides.</p>
+
+<div class="box exam"><span class="tag">What is required (26/11)</span> <b>Theory only</b>: know the tools well enough to talk with finance specialists. No complex exercises. The <bdi>WACC</bdi> appendix is not compulsory. The numbers here are for understanding.
+</div>
+
+<h2>Concepts</h2>
+<div class="box key"><span class="tag">Definitions</span>
+<div class="en">
+<p><b>Capital investment:</b> large expenditures made to purchase plant assets, develop new product lines or acquire subsidiary companies. Such decisions commit financial resources for long periods and are difficult, if not impossible, to reverse.</p>
+<p><b>Capital budgeting:</b> the process of evaluating and prioritising capital investment opportunities. It relies heavily on estimates of future results, which involve considerable uncertainty; many non-financial factors are also considered.</p>
+</div></div>
+<ul>
+<li>The <b><bdi>capital budget</bdi></b> is the list of planned investments. It sets the time horizon and evaluates proposals, with negotiation <bdi>top-down and bottom-up</bdi>.</li>
+<li>Planned assets must be <b>suitable for reaching the target performance</b> and <b>consistent with the available finance</b>.</li>
+<li>The questions managers, finance and the <bdi>CEO</bdi> ask:
+ <ol class="en"><li>Should we invest in project A?</li><li>To what extent is the investment profitable?</li><li>How can we compare alternative projects?</li></ol></li>
+<li>The tools: <b><bdi>NPV, IRR, Payback period</bdi></b>. What matters here is <b>cash in and out</b>, not accounting profit.</li>
+</ul>
+
+<h2>Present value: what future money is worth today</h2>
+<p>Money you have today can be invested and earn a return, so it is worth more in a year. Conversely, <b>an amount you will receive in a year is worth less today</b>.</p>
+<h3>The slide example</h3>
+<div class="card en">
+<p>A building is destroyed. The vacant land is worth $50,000 and the insurance pays $200,000. Should we convert the site into a renewable site? Construction costs $300,000; with the land ($50,000) the investment required is $350,000. The expected price of the site in one year is $400,000. One-year government bonds yield 7%.</p>
+</div>
+<p>The 400,000 arrives only in a year. To get 400,000 from bonds, how much would you have to invest today?</p>
+<div class="formula">PV = 400,000 / (1 + 0.07) = 373,832</div>
+<p>The 7% is the <b><bdi>discount rate</bdi></b>: the minimum return the project must give for you to choose it over the bonds.</p>
+<div class="formula">PV = CFt × 1 / (1 + rt)^t &nbsp;&nbsp; (Discount factor DF = 1/(1+rt)^t &lt; 1)</div>
+<p class="lead">This holds when the rate is above zero. <bdi>CFt</bdi>: cash available in period <bdi>t</bdi>. <bdi>rt</bdi>: discount rate.</p>
+
+<h2>NPV: Net Present Value</h2>
+<div class="formula">NPV = CF0 (investment, negative) + Σ CFt / (1 + rt)^t</div>
+<div class="formula">NPV = −350,000 + 373,832 = +23,832</div>
+<div class="box key"><span class="tag">Decision rule</span> <b><bdi>NPV &gt; 0</bdi></b>: the chosen investment must achieve it. It means the value today of the cash coming back is higher than what you pay. If negative, the project does not cover the required return.
+</div>
+<p><b>Another example:</b> you pay 1,000 today and receive 1,350 <b>after two years</b>, at 8%.</p>
+<div class="formula">DF = 1/1.08² = 0.85734 &nbsp;→&nbsp; PV = 1,350 × 0.85734 = 1,157.41 &nbsp;→&nbsp; NPV = +157.41</div>
+<p>If the cash comes over more than one year, discount each year separately and add them up.</p>
+<div class="box warn"><span class="tag">Incremental cash flows</span>
+<p class="en">Only incremental cash flows must be considered: the difference between the cash flows generated if the project is accepted and those generated if it is rejected.</p></div>
+
+<h2>IRR: Internal Rate of Return</h2>
+<div class="box key"><span class="tag">Definition</span><p class="en">IRR is the discount rate that gives NPV = 0. It identifies the maximum cost of capital at which the investment is still justified.</p></div>
+<p>In the first example the simple one-year return is:</p>
+<div class="formula">(400,000 − 350,000) / 350,000 = 14.3% &nbsp; &gt; &nbsp; cost of capital 7%</div>
+<p><bdi>IRR</bdi> <b>on its own is not enough</b>: compare it with the minimum acceptable return, the <bdi>cost of capital</bdi>.</p>
+<div class="scroll"><table class="fin">
+<tr><th>Result</th><th>Decision</th></tr>
+<tr><td>IRR &gt; cost of capital</td><td>Profitable investment</td></tr>
+<tr><td>IRR = cost of capital</td><td>Neutral: extra information needed (e.g. social or environmental return)</td></tr>
+<tr><td>IRR &lt; cost of capital</td><td>Negative investment</td></tr>
+</table></div>
+<p>The <b><bdi>cost of capital</bdi></b> can be:</p>
+<ul class="en">
+<li>the <b>opportunity cost</b> of money: what you could earn elsewhere with similar risk; or</li>
+<li>the <b>WACC</b>, for a company using both equity and debt.</li>
+</ul>
+
+<h2>Payback period: how long until you get your money back?</h2>
+<div class="box key"><span class="tag">Definition</span><p class="en">The payback period estimates the time required for the cumulative cash flow of the project to equal the capital invested: the first period in which the cumulative cash balance changes sign.</p></div>
+<div class="scroll"><table class="fin">
+<tr><th>Project</th><th class="n">C0</th><th class="n">C1</th><th class="n">C2</th><th class="n">C3</th><th class="n">PBP (years)</th><th class="n">NPV (10%)</th></tr>
+<tr><td>A</td><td class="n">−2,000</td><td class="n">+500</td><td class="n">+500</td><td class="n">+5,000</td><td class="n">3</td><td class="n">+2,624</td></tr>
+<tr><td>B</td><td class="n">−2,000</td><td class="n">+500</td><td class="n">+1,800</td><td class="n">0</td><td class="n">2</td><td class="n">−58</td></tr>
+<tr><td>C</td><td class="n">−2,000</td><td class="n">+1,800</td><td class="n">+500</td><td class="n">0</td><td class="n">2</td><td class="n">+50</td></tr>
+</table></div>
+<details><summary>How was the PBP obtained?</summary>
+<div class="en">Cumulative cash flow:<br>A: −2,000 → −1,500 → −1,000 → <b>+4,000</b> (year 3)<br>B: −2,000 → −1,500 → <b>+300</b> (year 2)<br>C: −2,000 → −200 → <b>+300</b> (year 2)</div></details>
+<ul>
+<li>We prefer the <b>shorter</b> period, and choose projects whose period is below the limit set by management (<bdi>cutoff period</bdi>).</li>
+<li>Sometimes it is calculated as: <bdi>invested capital / average annual cash inflows</bdi>.</li>
+</ul>
+<div class="box extra"><span class="tag">Added by me: the lesson from the table</span> <bdi>B</bdi> and <bdi>C</bdi> have the same period, but <bdi>NPV</bdi> of <bdi>B</bdi> is negative. <bdi>A</bdi> is slower to pay back but by far the most valuable. The reason is that <bdi>payback</bdi> in this form <b>does not discount the time value of money</b> and <b>ignores the cash after payback</b>.
+</div>
+
+<h2>Quick comparison</h2>
+<div class="box extra"><span class="tag">Added by me</span> The weakness column is my own summary. Definitions and decision rules come from the slides.</div>
+<div class="scroll"><table class="fin">
+<tr><th>Tool</th><th>Question</th><th>Result unit</th><th>Accept when</th><th>Weakness</th></tr>
+<tr><td>NPV</td><td>How much value does the project add today?</td><td>Money</td><td>NPV &gt; 0</td><td>Depends on estimates of cash flows and discount rate</td></tr>
+<tr><td>IRR</td><td>What rate of return does the project give?</td><td>%</td><td>IRR &gt; cost of capital</td><td>Not enough alone; a percentage does not show project size</td></tr>
+<tr><td>Payback</td><td>How long to recover the money?</td><td>Time</td><td>Shorter than the cutoff</td><td>Simple form ignores time value and later cash flows</td></tr>
+</table></div>
+
+<h2>Optional appendix: WACC</h2>
+<p class="lead">Not compulsory. <bdi>WACC</bdi> is the weighted average cost of capital, used as the discount rate in <bdi>NPV</bdi>.</p>
+<details><summary>Formula and example</summary>
+<div class="formula">WACC = Ce × E/(E+D) + Cd × (1 − T) × D/(D+E)</div>
+<p><bdi>Ce</bdi>: cost of equity, <bdi>Cd</bdi>: cost of debt, <bdi>E</bdi>: equity, <bdi>D</bdi>: liabilities, <bdi>T</bdi>: tax rate.</p>
+<div class="formula">15% × 60/100 + 8% × (1 − 0.35) × 40/100 = 9% + 2.08% = 11.08%</div>
+</details>
+
+<h2>Check yourself</h2>
+<details><summary>Why is €1,000 received in one year worth less than €1,000 today?</summary>
+<p class="en">Money available today can be invested and earn interest, so a future amount must be discounted to its present value.</p></details>
+<details><summary>What does NPV = 0 mean?</summary>
+<p class="en">The present value of the inflows equals the investment: the project earns exactly the discount rate. That discount rate is the IRR.</p></details>
+<details><summary>Why is IRR alone not enough?</summary>
+<p class="en">It must be compared with the cost of capital; only then can we say whether the project creates economic value.</p></details>
+
+<div class="selftest" data-topic="capital" data-n="5"></div>
+
+<div class="next"><a href="04_analysis.html">← Financial analysis</a><a href="06_exam-prep.html">Next: Exam preparation →</a></div>
+</main>
+<script src="../guide.js"></script>
+<script src="../quiz-data.js"></script>
+<script src="../quiz-en.js"></script>
+<script src="../trainer.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 · شيتات المادة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>11. شيتات المادة وملف التمرين</h1>
+<p class="lead">كل ملف إكسل في المادة: فيه إيه، وتقراه إزاي. وفي الآخر ملف تمرين بيصحح نفسه.</p>
+
+<h2 id="download">ملف التمرين (من عندي)</h2>
+<div class="box exam"><span class="tag">حمل واتمرن</span>
+<p>ملف فيه بيانات الحالة 2، وشيت فاضي تملاه بالمعادلات، وعمود بيطلعلك <bdi>✓</bdi> أو <bdi>✗</bdi>، وشيت للحل.</p>
+<p><a class="btn" href="excel-practice.xlsx" download>حمل excel-practice.xlsx</a></p>
+<ol>
+<li>افتح شيت <bdi>Data</bdi> وشوف القوائم.</li>
+<li>في شيت <bdi>Work</bdi> املا الخلايا الصفرا بمعادلات، مثلاً <bdi dir="ltr"><code>=Data!B3+Data!B6</code></bdi>. علامة <bdi dir="ltr"><code>Data!</code></bdi> معناها «الخلية دي من شيت Data».</li>
+<li>العمود <bdi>Check</bdi> بيصحح كل صف.</li>
+<li>شيت <bdi>Solution</bdi> للحل: دوس على الخلية تشوف المعادلة.</li>
+</ol>
+<p class="lead">الملف ممكن يتفتح في <bdi>Excel</bdi> أو <bdi>Google Sheets</bdi>.</p>
+</div>
+
+<h2 id="session1">Practice session_1.xlsx: تسجيل العمليات</h2>
+<ul>
+<li><b>Practice 1:</b> ميزانية على شكل حرف <bdi>T</bdi>: الأصول شمال، والخصوم وحقوق الملكية يمين. كل إجمالي معادلة، مثلاً <bdi dir="ltr"><code>=SUM(R5:R7)</code></bdi> للأصول الثابتة. وتحتها حساب حقوق الملكية = إجمالي الأصول − إجمالي الخصوم.</li>
+<li><b>Practice 2:</b> كل عملية لها سطر: <bdi>Uses</bdi> (راحت فين) و<bdi>Sources</bdi> (جت منين)، وبعدين الميزانية من أرصدتها.</li>
+<li><b>Practice 3:</b> العمليات من <bdi>a</bdi> لحد <bdi>g</bdi> نصها في العمود A، تحلها بنفس الطريقة.</li>
+</ul>
+<div class="box warn"><span class="tag">خد بالك</span>نسخة <bdi>OneDrive</bdi> من الملف (<bdi>with practice 4</bdi>) شيت <bdi>Practice 1</bdi> فيها مش متوازن. استخدم نسخة <bdi>Materials to prepare</bdi>.</div>
+
+<h2 id="practice4">ملفات Practice 4: مع الضريبة ومن غيرها</h2>
+<p>الشيت متقسم من الشمال لليمين، وده أهم حاجة تفهمها:</p>
+<div class="scroll"><table>
+<tr><th>الأعمدة</th><th>فيها</th></tr>
+<tr><td><bdi dir="ltr"><code>A – H</code></bdi></td><td>كل عملية بتاريخها وإيه اللي اتأثر</td></tr>
+<tr><td><bdi dir="ltr"><code>J – L</code></bdi></td><td>Uses: المصروفات والموارد (partial ثم total)</td></tr>
+<tr><td><bdi dir="ltr"><code>M – O</code></bdi></td><td>Sources: الإيراد ورأس المال والقروض</td></tr>
+<tr><td><bdi dir="ltr"><code>Q – V</code></bdi></td><td>الميزانية في 31.12</td></tr>
+<tr><td><bdi dir="ltr"><code>X – Z</code></bdi></td><td>قائمة الدخل</td></tr>
+<tr><td><bdi dir="ltr"><code>AB – AC</code></bdi></td><td>الضريبة: النسبة 40% ثم المبلغ</td></tr>
+</table></div>
+<p><bdi>partial</bdi> يعني رقم فرعي، و<bdi>total</bdi> إجمالي المجموعة. الضريبة محسوبة <bdi dir="ltr"><code>=Z14*0.4</code></bdi>، يعني الربح قبل الضريبة × 40%.</p>
+<p>الملف التاني (<bdi>development of practice 4</bdi>) نفس العمليات من غير حساب الضريبة، تنفع تحاول فيه الأول.</p>
+
+<h2 id="solarflow">SolarFlow Practice.xlsx: نسب وتغيرات</h2>
+<ul>
+<li><b>الشمال:</b> <bdi>ROE</bdi> = <bdi dir="ltr"><code>=E4/E5</code></bdi>، و<bdi>ROIC</bdi> = <bdi dir="ltr"><code>=E12/E13</code></bdi>، حيث <bdi dir="ltr"><code>E13 = E14 + E15</code></bdi> (حقوق الملكية + الخصوم طويلة الأجل).</li>
+<li><b>اليمين:</b> قائمة الدخل والميزانية لسنتين، وعمود <bdi>CHANGES</bdi> = <bdi dir="ltr"><code>=(R3-Q3)/Q3</code></bdi>.</li>
+<li>في ميزانية 2024 إجمالي الأصول 871 لكن الخصوم وحقوق الملكية مجموعهم 877. صف الفحص كان هيكشفها.</li>
+</ul>
+<p>الشرح الكامل في <a href="04_analysis.html#solarflow">صفحة 04</a>.</p>
+
+<h2 id="shipping">Practice on the shipping industry.xlsx: حل الحالة 1</h2>
+<div class="scroll"><table>
+<tr><th>المكان</th><th>فيه</th></tr>
+<tr><td><bdi dir="ltr"><code>A – D (1–14)</code></bdi></td><td>قائمة الدخل، و صف 14: EBIT من غير تكاليف إعادة الهيكلة</td></tr>
+<tr><td><bdi dir="ltr"><code>F – I (1–13)</code></bdi></td><td>Vertical analysis للدخل</td></tr>
+<tr><td><bdi dir="ltr"><code>K – N (1–13)</code></bdi></td><td>Horizontal analysis للدخل</td></tr>
+<tr><td><bdi dir="ltr"><code>A – I (15–29)</code></bdi></td><td>الميزانية، وصف 29: Invested capital</td></tr>
+<tr><td><bdi dir="ltr"><code>A – S (31–44)</code></bdi></td><td>التحليل الرأسي والأفقي للميزانية</td></tr>
+<tr><td><bdi dir="ltr"><code>46 – 51</code></bdi></td><td>ROE, ROIC, adjROIC, margin, turnover, check</td></tr>
+</table></div>
+<p>الأرقام في الإكسل مكتوبة مختصرة (240 بدل 240,000)، والنسب مش بتتأثر. الحل مشروح في <a href="09_cases.html">صفحة 09</a>.</p>
+
+<div class="next"><a href="10_excel.html">→ أساسيات الإكسل</a><a href="index.html">ارجع للبداية ←</a></div>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>

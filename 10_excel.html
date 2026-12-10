@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · الإكسل للقوائم المالية</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>10. التعامل مع شيتات الإكسل</h1>
+<p class="lead">إزاي تقرا وتعمل شيت إكسل لقوائم مالية: من أول خلية لحد النسب.</p>
+<div class="box warn"><span class="tag">مهم</span>الامتحان <b>من غير كمبيوتر</b> (محاضرة 10/12). الإكسل هنا للتمرين ولحالات المحاضرة. المعادلة اللي بتكتبها في الإكسل هي نفسها اللي هتكتبها بإيدك في الامتحان.</div>
+
+<h2 id="basics">1) الأساسيات في 5 دقايق</h2>
+<ul>
+<li>كل خلية ليها عنوان: حرف العمود ورقم الصف. <bdi dir="ltr"><code>B2</code></bdi> يعني العمود B الصف 2.</li>
+<li>أي معادلة بتبدأ بـ<bdi dir="ltr"><code>=</code></bdi>. من غيرها الإكسل يعتبرها كلام.</li>
+<li>العمليات: <bdi dir="ltr"><code>+</code></bdi> و<bdi dir="ltr"><code>-</code></bdi> و<bdi dir="ltr"><code>*</code></bdi> للضرب و<bdi dir="ltr"><code>/</code></bdi> للقسمة، والأقواس بتحدد الترتيب.</li>
+<li>اكتب <b>عنوان الخلية</b> مش الرقم: <bdi dir="ltr"><code>=B13/G19</code></bdi> مش <bdi dir="ltr"><code>=13500/123500</code></bdi>. كده لو الرقم اتغير النتيجة تتغير لوحدها.</li>
+<li>اسحب المربع الصغير في ركن الخلية عشان تنسخ المعادلة للسنين التانية.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>المعادلة</th><th>بتعمل إيه</th></tr>
+<tr><td><bdi dir="ltr"><code>=SUM(B18:B20)</code></bdi></td><td>يجمع من B18 لحد B20</td></tr>
+<tr><td><bdi dir="ltr"><code>=B2-B5</code></bdi></td><td>يطرح خلية من خلية</td></tr>
+<tr><td><bdi dir="ltr"><code>=B9/B2</code></bdi></td><td>يقسم: هامش ربح التشغيل</td></tr>
+<tr><td><bdi dir="ltr"><code>=ABS(B28-G28)</code></bdi></td><td>القيمة من غير إشارة، تنفع لفحص الفرق</td></tr>
+</table></div>
+
+<h2 id="dollar">2) علامة $: تثبيت الخلية</h2>
+<p>لما تنسخ معادلة، العناوين بتتحرك معاها. علامة <bdi dir="ltr"><code>$</code></bdi> بتثبتها.</p>
+<div class="scroll"><table>
+<tr><th>الكتابة</th><th>لما تنسخ</th></tr>
+<tr><td><bdi dir="ltr"><code>B3</code></bdi></td><td>بيتحرك العمود والصف</td></tr>
+<tr><td><bdi dir="ltr"><code>$B$3</code></bdi></td><td>ثابت خالص</td></tr>
+<tr><td><bdi dir="ltr"><code>B$3</code></bdi></td><td>الصف ثابت والعمود بيتحرك</td></tr>
+<tr><td><bdi dir="ltr"><code>$B3</code></bdi></td><td>العمود ثابت والصف بيتحرك</td></tr>
+</table></div>
+<p>في <b>التحليل الرأسي</b> كل بنود السنة بتتقسم على إيراد نفس السنة. اكتب مرة <bdi dir="ltr"><code>=B3/B$2</code></bdi> واسحبها لتحت ويمين: الصف 2 (الإيراد) يفضل ثابت، والعمود يتغير مع السنة.</p>
+<p class="lead">في لوحة المفاتيح: دوس <bdi>F4</bdi> وانت بتكتب العنوان عشان يضيف <bdi>$</bdi>.</p>
+
+<h2 id="layout">3) رتب الشيت صح</h2>
+<ol>
+<li><b>الأرقام الأصلية لوحدها</b> (قائمة الدخل والميزانية)، وسنة في كل عمود.</li>
+<li><b>الحسابات في مكان تاني</b> وبتشاور على الأرقام الأصلية.</li>
+<li>اكتب اسم كل صف ووحدته (ألف يورو، أو %).</li>
+<li>حط <b>صف فحص</b>: <bdi dir="ltr"><code>=Total assets - Total equity and liabilities</code></bdi> لازم يطلع صفر.</li>
+</ol>
+
+<h2 id="recipes">4) معادلات التحليل المالي</h2>
+<p>العناوين دي من شيت الدكتورة للحالة 1 (<a href="09_cases.html">صفحة 09</a>): السنة الأولى في العمود B للدخل والأصول، وG للخصوم.</p>
+<div class="scroll"><table>
+<tr><th>النسبة</th><th>المعادلة</th><th>معناها</th></tr>
+<tr><td>Horizontal analysis</td><td><bdi dir="ltr"><code>=(C2-B2)/B2</code></bdi></td><td>التغير عن السنة اللي قبلها</td></tr>
+<tr><td>Vertical analysis (income)</td><td><bdi dir="ltr"><code>=B5/B$2</code></bdi></td><td>البند / الإيراد</td></tr>
+<tr><td>Vertical analysis (assets)</td><td><bdi dir="ltr"><code>=B18/B$28</code></bdi></td><td>البند / إجمالي الأصول</td></tr>
+<tr><td>EBIT without restructuring</td><td><bdi dir="ltr"><code>=B9-B8</code></bdi></td><td>B8 سالب، فطرحه بيضيفه</td></tr>
+<tr><td>ROE</td><td><bdi dir="ltr"><code>=B13/G19</code></bdi></td><td>Profit / Equity</td></tr>
+<tr><td>Invested capital</td><td><bdi dir="ltr"><code>=G19+G21+G25-B25</code></bdi></td><td>Equity + bank loans − cash</td></tr>
+<tr><td>ROIC</td><td><bdi dir="ltr"><code>=B9/G29</code></bdi></td><td>EBIT / Invested capital</td></tr>
+<tr><td>Operating profit margin</td><td><bdi dir="ltr"><code>=B9/B2</code></bdi></td><td>EBIT / Revenue</td></tr>
+<tr><td>Invested capital turnover</td><td><bdi dir="ltr"><code>=B2/G29</code></bdi></td><td>Revenue / Invested capital</td></tr>
+<tr><td>Check</td><td><bdi dir="ltr"><code>=B49*B50</code></bdi></td><td>الهامش × الدوران = ROIC</td></tr>
+</table></div>
+<div class="box tip"><span class="tag">النسبة المئوية</span>اكتب <bdi dir="ltr"><code>=B13/G19</code></bdi> من غير ما تضرب في 100، وبعدين دوس زرار <b>%</b> في الإكسل. لو ضربت في 100 وبعدين دست % هيطلع الرقم 100 ضعف.</div>
+
+<h2 id="errors">5) أخطاء بتتكرر</h2>
+<div class="scroll"><table>
+<tr><th>اللي شايفه</th><th>السبب والحل</th></tr>
+<tr><td><bdi dir="ltr"><code>#DIV/0!</code></bdi></td><td>بتقسم على خلية فاضية أو صفر. راجع العنوان.</td></tr>
+<tr><td><bdi dir="ltr"><code>#VALUE!</code></bdi></td><td>في المعادلة خلية فيها كلام بدل رقم.</td></tr>
+<tr><td><bdi dir="ltr"><code>#REF!</code></bdi></td><td>المعادلة بتشاور على خلية اتمسحت.</td></tr>
+<tr><td><bdi dir="ltr"><code>####</code></bdi></td><td>العمود ضيق. وسعه.</td></tr>
+<tr><td>الرقم ظاهر كمعادلة</td><td>الخلية متنسقة كنص، أو نسيت =.</td></tr>
+<tr><td>نتيجة غلط من غير رسالة</td><td>غالباً الإشارة: المصاريف مكتوبة بالسالب فتجمعها، مش تطرحها.</td></tr>
+</table></div>
+<div class="box extra"><span class="tag">من عندي</span>لو الإكسل عندك بالإعدادات الإيطالية (الفاصلة العشرية <bdi>,</bdi>)، افصل بين أجزاء الدالة بـ<bdi dir="ltr"><code>;</code></bdi> بدل <bdi dir="ltr"><code>,</code></bdi>، مثلاً <bdi dir="ltr"><code>=IF(A1=0;0;B1/A1)</code></bdi>.</div>
+
+<div class="next"><a href="09_cases.html">→ حالات 10/12</a><a href="11_excel-sheets.html">التالي: شيتات المادة ←</a></div>
+</main>
+<script src="guide.js"></script>
+</body>
+</html>
