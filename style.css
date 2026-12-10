@@ -122,3 +122,9 @@ code{font-family:Consolas,monospace;font-size:.93em;background:#eef2f8;border-ra
 [dir=ltr] .next{flex-direction:row}
 /* long sums written as a whole paragraph may wrap on a phone */
 p.num,div.num,li.num{white-space:normal}
+/* ---- mock exam grading ---- */
+.verdict{margin-top:6px;padding:4px 12px;border-radius:8px;font-weight:700}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--warn-soft);color:var(--warn)}
+.why{color:var(--muted);font-size:15px;margin-top:4px}
+.flabel small{color:var(--muted)}

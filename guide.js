@@ -12,7 +12,8 @@
     ["08_practice.html", "٨. تدرّب", "8. Practise"],
     ["09_cases.html", "٩. حالات 10/12", "9. 10/12 cases"],
     ["10_excel.html", "١٠. الإكسل", "10. Excel"],
-    ["11_excel-sheets.html", "١١. شيتات المادة", "11. Course sheets"]
+    ["11_excel-sheets.html", "١١. شيتات المادة", "11. Course sheets"],
+    ["12_mock-exam.html", "١٢. امتحان تجريبي ٣", "12. Mock exam 3"]
   ];
   var here = decodeURIComponent(location.pathname.split("/").pop()) || "index.html";
 
